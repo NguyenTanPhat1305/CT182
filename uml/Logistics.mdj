@@ -1,0 +1,118 @@
+{
+	"_type": "Project",
+	"_id": "AAAAAAFF+h6SjaM2Hec=",
+	"name": "logicstic",
+	"ownedElements": [
+		{
+			"_type": "UMLModel",
+			"_id": "AAAAAAFF+qBWK6M3Z8Y=",
+			"_parent": {
+				"$ref": "AAAAAAFF+h6SjaM2Hec="
+			},
+			"name": "Model",
+			"ownedElements": [
+				{
+					"_type": "UMLClassDiagram",
+					"_id": "AAAAAAFF+qBtyKM79qY=",
+					"_parent": {
+						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
+					},
+					"name": "Main",
+					"defaultDiagram": true
+				}
+			]
+		},
+		{
+			"_type": "UMLModel",
+			"_id": "AAAAAAGZuFZggM5bcHQ=",
+			"_parent": {
+				"$ref": "AAAAAAFF+h6SjaM2Hec="
+			},
+			"name": "UseCase",
+			"ownedElements": [
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFcwaM5jGgQ=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "tonghop"
+				},
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFddr85nxBY=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "NV_GiaoNhan"
+				},
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFhhkM7uPOQ=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "KH"
+				},
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFjZRs7yZXw=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "KH_VangLai"
+				},
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFkgBc72FI0=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "BoPhanDieuPhoi"
+				},
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFlvDs76zRY=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "NV_Kho"
+				},
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFm5Nc7+Aug=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "QuanLy"
+				},
+				{
+					"_type": "UMLUseCaseDiagram",
+					"_id": "AAAAAAGZuFnifs8CTqU=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFZggM5bcHQ="
+					},
+					"name": "DoiTacVanTai"
+				}
+			]
+		},
+		{
+			"_type": "UMLModel",
+			"_id": "AAAAAAGZuFaE6M5fc3A=",
+			"_parent": {
+				"$ref": "AAAAAAFF+h6SjaM2Hec="
+			},
+			"name": "Class",
+			"ownedElements": [
+				{
+					"_type": "UMLClassDiagram",
+					"_id": "AAAAAAGZuFoi/c8GIbI=",
+					"_parent": {
+						"$ref": "AAAAAAGZuFaE6M5fc3A="
+					},
+					"name": "class"
+				}
+			]
+		}
+	]
+}
