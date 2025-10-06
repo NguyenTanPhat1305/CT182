@@ -1,0 +1,56 @@
+\phantomsection
+\subsubsection{Use case "Tạo suất chiếu"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Tạo suất chiếu},
+  label = {tab:2.2.13}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Tạo suất chiếu}\\\hline
+Tóm tắt              & Cho phép quản trị viên tạo suất chiếu phim mới cho rạp chiếu, bao gồm thông tin về phim, rạp chiếu, phòng chiếu, hình thức chiếu và ngày giờ bắt đầu.\\\hline
+Actor                & Quản trị viên\\\hline
+Phiên bản            & 1.4\\\hline
+Chịu trách nhiệm     & Thái Phú An\\\hline
+Ngày tạo             & 07/09/2024\\\hline
+Ngày cập nhật        & 29/11/2024\\\hline
+Điều kiện tiên quyết & Quản trị viên đã đăng nhập vào hệ thống.\\
+                       & Có thông tin phim, rạp chiếu và khung giờ chiếu sẵn có trong hệ thống.\\
+                       & Quản trị viên đã chọn rạp để làm việc.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Quản trị viên truy cập vào trang quản lý lịch chiếu phim.
+    \item Quản trị viên chọn mục "Tạo suất chiếu mới".
+    \item Hệ thống hiển thị form để tạo lịch chiếu, bao gồm các trường:
+      \begin{itemize}[label=--, left=1.5em, itemsep=-2pt]
+        \item Tên phim (chọn từ danh sách các phim)
+        \item Hình thức chiếu (chọn từ danh sách các hình thức chiếu)
+        \item Phòng chiếu (chọn từ danh sách các phòng chiếu)
+        \item Ngày giờ bắt đầu suất chiếu (chọn từ lịch)
+      \end{itemize}
+    \item Quản trị viên chọn các thông tin cần thiết và nhấn nút "Thêm suất chiếu".
+    \item Hệ thống kiểm tra các thông tin vừa chọn và lưu lại suất chiếu vào cơ sở dữ liệu.\\
+    \textbf{Nếu trùng với suất chiếu khác thì nhảy đến \textcolor{red}{E1}}.
+    \item Hệ thống hiển thị thông báo thành công và suất chiếu mới được tạo sẽ hiển thị trên trang suất chiếu phim cho người dùng xem.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+
+\\\hline
+Kịch bản lỗi         &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-2pt]
+    \item Trùng với suất chiếu khác:\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{5}
+            \item[] \hspace{-25px} Chuỗi E1 bắt đầu từ bước 5 của kịch bản thường.
+            \item Hệ thống hiển thị thông tin suất chiếu có sẵn bị trùng giờ, phòng với suất chiếu cần tạo.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kết quả              & Lịch chiếu phim mới được tạo thành công, hiển thị trên hệ thống và có thể được người dùng xem khi tìm kiếm thông tin chi tiết về lịch chiếu.\\\hline
+\end{longtblr}

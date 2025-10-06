@@ -1,0 +1,99 @@
+\phantomsection
+\subsubsection{Use case "Thuê phòng chiếu"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Thuê phòng chiếu},
+  label = {tab:2.2.6}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Thuê phòng chiếu}\\\hline
+Tóm tắt              & Use case này cho phép khách hàng thuê phòng chiếu trên hệ thống.\\\hline
+Actor                & Khách hàng\\\hline
+Phiên bản            & 1.6\\\hline
+Chịu trách nhiệm    & Nguyễn Nhựt Linh\\\hline
+Ngày tạo             & 02/09/2024\\\hline
+Ngày cập nhật        & 26/11/2024\\\hline
+Điều kiện tiên quyết & Người dùng đã có tài khoản và đã đăng nhập vào hệ thống bằng tài khoản khách hàng.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Sau khi đăng nhập, khách hàng chọn chức năng thuê phòng chiếu.
+    \item Hiển thị giao diện biểu mẫu nhập liệu.\\
+    \textbf{Khách hàng không muốn tiếp tục và nhấn nút thoát thì nhảy đến \textcolor{red}{A1}.}
+    \item Khách hàng nhập các thông tin cần thiết vào biểu mẫu bao gồm:
+    \begin{itemize}[label=--, left=1.5em, itemsep=-2pt]
+      \item Số lượng khách
+      \item Loại dịch vụ
+      \item Ngày giờ bắt đầu và ngày giờ kết thúc (cách ít nhất 14 ngày kể từ ngày hiện tại)
+      \item Tỉnh
+      \item Rạp (sau khi chọn tỉnh)
+      \item Ghi chú
+    \end{itemize} 
+  \end{enumerate}
+\end{minipage}\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[start=4, itemsep=-2pt]
+    \item Khách hàng kiểm tra lại thông tin đã nhập và gửi biểu mẫu.
+    \item Hệ thống tìm phòng trống thỏa yêu cầu trong biểu mẫu.\\
+    \textbf{Nếu không tìm thấy phòng trống thỏa yêu cầu thì nhảy đến \textcolor{red}{A2}.}
+    \item Hệ thống tìm thấy phòng trống thỏa điều kiện trong biểu mẫu.
+    \item Hệ thống hiển thị thông tin tổng hợp của biểu mẫu và số tiền cọc cần thanh toán cho khách hàng (là giá cơ bản của phòng chiếu theo giờ).
+    \item Khách hàng kiểm tra thông tin và chọn “Thanh toán tiền đặt cọc”.
+    \item Hệ thống chuyển hướng đến trang thanh toán.
+    \item Khách hàng chọn ngân hàng, nhập số tài khoản và nhấn “Thanh toán”.\\
+    \textbf{Nếu khách hàng không đủ số dư trong tài khoản thì nhảy đến \textcolor{red}{A3}.}
+    \item Hệ thống xử lý thanh toán và thông báo thành công, đồng thời tạo hóa đơn trực tuyến và tích lũy điểm cho khách hàng.
+    \item Hệ thống gửi thông tin chi tiết cho khách hàng.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=1]
+    \item Khách hàng không muốn tiếp tục và nhấn nút thoát.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{2}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 2 của kịch bản thường.
+            \item Hệ thống quay lại giao diện trang chủ hệ thống.
+            \item[] \hspace{-25px} Use case kết thúc.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Hệ thống tìm không thấy phòng trống thỏa yêu cầu trong biểu mẫu.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{5}
+            \item[] \hspace{-25px} Chuỗi A2 bắt đầu ở bước 5 của kịch bản thường.
+            \item Hệ thống hiển thị thông báo không có phòng trống thỏa yêu cầu, yêu cầu khách hàng chọn rạp hoặc ngày giờ khác.
+            \item[] \hspace{-25px} Trở về bước 2 của kịch bản thường.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Khách hàng không đủ số dư trong tài khoản.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{10}
+            \item[] \hspace{-25px} Chuỗi A3 bắt đầu ở bước 10 của kịch bản thường.
+            \item Hệ thống hiển thị thông báo số dư không đủ.
+            \item[] \hspace{-25px} Trở về bước 2 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-2pt]
+    \item Lỗi thanh toán không thành công.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{18}
+            \item[] \hspace{-25px} Chuỗi E1 bắt đầu ở bước 18 của kịch bản thường.
+            \item Hệ thống thông báo lỗi thanh toán không thành công.
+            \item Chuyển hướng về trang thanh toán hoặc trang quản lý đơn hàng.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kết quả              & Thuê phòng chiếu thành công.\\\hline
+\end{longtblr}

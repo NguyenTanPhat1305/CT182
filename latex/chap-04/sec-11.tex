@@ -1,0 +1,60 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Thống kê doanh thu"}
+
+Chức năng "Thống kê doanh thu" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.11} .
+sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth, height=18cm]{Images/chap-4/SDThongKeDoanhThu.jpg}
+    \caption{Sơ đồ tuần tự "Thống kê doanh thu"}
+    \label{fig:4.11}
+\end{figure}
+
+Người thiết kế: Ngô Thị Thu thảo
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Thống kê doanh thu" ở \myreftb{tab:2.2.17}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép quản trị viên thống kê doanh thu
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Đăng nhập vào hệ thống với tài khoản của quản trị viên
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Quản trị viên chọn thống kê doanh thu.
+    \item Hệ thống hiện lên giao diện thống kê doanh thu.\\
+        \textbf{[Tùy chọn]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1]}}
+    \item Quản trị viên chọn phương thức thống kê phim.
+    \item Hệ thống tiến hành gọi phương thức layDSPhim() để lấy danh sách phim (DSPhim).
+    \item Quản trị viên chọn mã phim (idPhim).\\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 1]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2]}}
+    \item Quản trị viên chọn phương thức thống kê rạp 
+    \item Hệ thống tiến hành gọi phương thức layDSRap() để lấy danh sách rạp (DSRap).
+    \item Quản trị viên chọn mã rạp.\\
+        \textbf{[Kết thúc Tùy chọn 2]}.
+    \item Quản trị viên chọn hình thức thống kê theo ngày hoặc theo tháng hoặc theo năm, hệ thống sẽ lấy kết quả thống kê tùy thuộc vào hình thức được chọn. Nếu chọn thống kê theo ngày thì hệ thống gọi phương thức layKetQuaThongKeTheoNgay(idPhim, idRap), theo tháng thì gọi phương thức layKetQuaThongKeTheoThang(idPhim, idRap), theo năm thì gọi phương thức layKetQuaThongKeTheoNam(idPhim, idRap).
+    \item Hệ thống trả về kết quả thống kê.\\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+    \item Nếu kết quả thống kê không có [ketQuaThongKe == null]. Hệ thống hiển thị thông báo không có dữ liệu và quay về trang chủ. \\
+        \textbf{[Kết thúc Rẽ nhánh 1]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+    \item Nếu kết quả thống kê có [ketQuaThongKe != null]. Hệ thống hiển thị thông báo thống kê thành công.\\
+        \textbf{[Tùy chọn]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2.1]}}
+    \item Quản trị viên chọn in kết quả thống kê. Hệ thống sẽ chuyển sang giao diện in thống kê.\\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 2.1]}}
+    \item Hệ thống chuyển hướng về trang chủ.\\
+        \textbf{[Kết thúc Rẽ nhánh 2]}\\
+        \textbf{[Kết thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Quản trị viên đã thống kê doanh thu thành công.

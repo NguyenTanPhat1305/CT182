@@ -1,0 +1,47 @@
+\phantomsection
+\subsubsection{Lớp PhienLamViecQTV}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp PhienLamViecQTV}\mbox{}
+
+Các thuộc tính của lớp PhienLamViecQTV được mô tả như ở \myreftb{tab:class29-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp PhienLamViecQTV},
+    label = {tab:class29-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1.5,c]X[1.5,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính       & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải                       \\
+    idPhienLamViec      & public        & String       & null              & 20         &     &     & Id của phiên làm việc \\
+    thoiGianBatDau      & public        & Date     & Date()              &            &     &     & Thời gian bắt đầu phiên làm việc \\
+    thoiGianKetThuc     & public        & Date     & null             &            &   thoiGian- BatDau  &     & Thời gian kết thúc phiên làm việc \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp PhienLamViecQTV}\mbox{}
+
+Các phương thức của lớp PhienLamViecQTV được mô tả như ở \myreftb{tab:class29-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp PhienLamViecQTV},
+    label = {tab:class29-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                 & Kiểu truy cập          & Danh sách các tham số            & Kiểu dữ liệu tham số & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                         \\
+    \SetCell[r=2]{} layIDRapTrong- Phien() & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số    &                      &                   &            & \SetCell[r=2]{} String     & \SetCell[r=2]{} Lấy ID của rạp trong phiên làm việc theo idQTV có thoiGianKetThuc == null.                             \\
+                                    &                        & idQTV                            & String               & Null              & 20         &                             &                                                                                   \\
+    \SetCell[r=3]{} taoPhienLam- Viec()   & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số    &                      &                   &            & \SetCell[r=3]{} boolean     & \SetCell[r=3]{} Tạo phiên làm việc cho rạp chiếu.                                \\
+                                    &                        & idRap                            & String              & Null              & 20         &                             &                                                                                   \\
+                                    &                        & idQTV                            & String               & Null              & 20         &                             &                                                                                   \\
+    \SetCell[r=3]{} luuPhienLam- Viec()   & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số    &                      &                   &            & \SetCell[r=3]{} boolean     & \SetCell[r=3]{} Lưu thông tin phiên làm việc của rạp chiếu.                      \\
+                                    &                        & idQTV                            & String               & Null              & 20         &                             &                                                                                   \\
+                                    &                        & idRap                            & String             & Null              & 20        &                             &                                                                                   \\
+  \end{longtblr}
+\end{adjustwidth}
+

@@ -1,0 +1,47 @@
+\phantomsection
+\subsubsection{Use case "Đăng nhập"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Đăng nhập},
+  label = {tab:2.2.2}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Đăng nhập}\\\hline
+Tóm tắt              & Cho phép người dùng đã có tài khoản truy cập vào hệ thống bằng cách đăng nhập.\\\hline
+Actor                & Người chưa đăng nhập\\\hline
+Phiên bản            & 1.2\\\hline
+Chịu trách nhiệm     & Thái Phú An\\\hline
+Ngày tạo             & 31/08/2024\\\hline
+Ngày cập nhật        & 29/11/2024\\\hline
+Điều kiện tiên quyết & Người dùng cần phải có tài khoản đã được cấp trên hệ thống.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Người dùng chọn tùy chọn đăng nhập.
+    \item Hệ thống hiển thị màn hình đăng nhập với các trường yêu cầu nhập tên đăng nhập, mật khẩu và yêu cầu người dùng xác thực captcha.
+    \item Người dùng điền tên đăng nhập, mật khẩu và mã xác thực vào biểu mẫu và nhấn nút đăng nhập.
+    \item Hệ thống tiến hành xác thực thông tin đăng nhập.\\
+    \textbf{Nếu người dùng nhập sai tài khoản, mật khẩu hoặc mã xác thực thì nhảy đến \textcolor{red}{A1}.}
+    \item \deleted[id=tpa]{Nếu thông tin đăng nhập hợp lệ, }Hệ thống hiển thị thông báo đăng nhập thành công.
+    \item Hệ thống điều hướng người dùng đến trang chủ, nơi hiển thị các chức năng phù hợp với quyền hạn của tài khoản.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=1]
+    \item Nếu người dùng nhập sai tài khoản, mật khẩu hoặc mã xác thực.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{4}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu từ bước 4 của kịch bản chính.
+            \item Hệ thống thông báo lỗi đăng nhập do thông tin không chính xác.
+            \item[] \hspace{-25px} Trở về bước 3 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\\\hline
+Kết quả              & Người dùng đăng nhập thành công và có thể sử dụng các chức năng của hệ thống theo quyền hạn của tài khoản đã đăng ký.\\\hline
+\end{longtblr}

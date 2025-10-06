@@ -1,0 +1,42 @@
+\phantomsection
+\subsubsection{Lớp LyDoHoanVe}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp LyDoHoanVe}\mbox{}
+
+Các thuộc tính của lớp LyDoHoanVe được mô tả như ở \myreftb{tab:class24-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp LyDoHoanVe},
+    label = {tab:class24-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    idLyDoHoanVe  & public        & String       & null              & 20         &     &     & Mã lý do hoàn vé  \\
+    tenLyDoHoanVe & public        & String       & null              & 50         &     &     & Tên lý do hoàn vé  \\
+    moTa          & public        & String       & null              & 100        &     &     & Mô tả lý do hoàn vé  \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp LyDoHoanVe}\mbox{}
+
+Các phương thức của lớp LyDoHoanVe được mô tả như ở \myreftb{tab:class24-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả các phương thức của lớp LyDoHoanVe}, 
+    label = {tab:class24-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                 & Kiểu truy cập & Danh sách các tham số               & Kiểu dữ liệu tham số & Giá trị mặc định & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                     \\
+    \SetCell[r=1]{} layDSLy- DoHoanVe() & public        & \SetCell[c=4]{} Không có tham số                           &                       &                   &            & List<-LyDoHoan- Ve>                       & Lấy danh sách tất cả các lý do hoàn vé trong hệ thống.                                        \\
+    \SetCell[r=2]{} taoLyDoHoanVe()   & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số    &                       &                   &            & \SetCell[r=2]{} boolean    & \SetCell[r=2]{} Thêm mới một lý do hoàn vé vào hệ thống dựa trên ID lý do hoàn vé (idLyDoHoanVe). Trả về true nếu thành công, false nếu thất bại. \\
+                                     &                & idLyDoHoanVe                        & String                   & null              & 20          &                            &                                                                                   \\
+  \end{longtblr}
+\end{adjustwidth}
+

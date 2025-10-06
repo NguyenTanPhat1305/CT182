@@ -1,0 +1,55 @@
+\phantomsection
+\subsubsection{Lớp HoaDonThuePhong}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp HoaDonThuePhong}\mbox{}
+
+Các thuộc tính của lớp HoaDonThuePhong được mô tả như ở \myreftb{tab:class16-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp HoaDonThuePhong},
+    label = {tab:class16-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    ngayGioBatDauThue  & public        & Date     & Date()              &          &     &     & Ngày giờ bắt đầu thuê phòng  \\
+    ngayGioKetThucThue & public        & Date     & Date()              &          &  ngay- GioBatDauThue   &     & Ngày giờ kết thúc thuê phòng  \\
+    soLuongNguoiThamDu & public        & int      & 1              &           &   1  &     & Số lượng người tham dự  \\
+  \end{longtblr}
+\end{adjustwidth}
+\phantomsection
+\paragraph{Mô tả phương thức của lớp HoaDonThuePhong}\mbox{}
+
+Các phương thức của lớp HoaDonThuePhong được mô tả như ở \myreftb{tab:class16-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp HoaDonThuePhong},
+    label = {tab:class16-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1.5,c]X[1.5,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                              & Kiểu truy cập          & Danh sách các tham số                              & Kiểu dữ liệu tham số & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                   \\
+    \SetCell[r=4]{} kiemTraPhong- Trong()           & \SetCell[r=4]{} public & \SetCell[c=4]{} Có 3 tham số                       &                      &                   &            & \SetCell[r=4]{} boolean             & \SetCell[r=4]{} Kiểm tra phòng có còn trống trong khoảng thời gian xác định không. \\
+    &               & ngayGioBatDau               & Date                 & null               &           &                             & ID của suất chiếu liên quan đến phiếu đặt vé.                                               \\
+    &               & ngayGioKetThuc             & Date                  & null               &           &                             & ID của suất chiếu liên quan đến phiếu đặt vé.                                               \\
+    &               & idPhong                 & String                   & null               & 20          &                             & ID của suất chiếu liên quan đến phiếu đặt vé.                                               \\
+    \SetCell[r=4]{}   layDSPhong- ChieuChuaDuocThue()  & \SetCell[r=4]{} public & \SetCell[c=4]{} Có 3 tham số                       &                      &                   &            & \SetCell[r=4]{} List<- Phong- Chieu>     & \SetCell[r=4]{} Lấy danh sách phòng chiếu chưa được thuê trong khoảng thời gian xác định. \\
+&                        & DSPhongChieu                                     & List<- Phong- Chieu>     & null              &            &                             &                                                                                           \\
+&                        & ngayGioBatDau                                    & Date                  & null              &            &                             &                                                                                           \\
+&                        & ngayGioKetThuc                                   & Date                  & null              &            &                             &                                                                                           \\
+\pagebreak
+\SetCell[r=9]{} taoHoaDonThue- Phong()      & \SetCell[r=9]{} public & \SetCell[c=4]{} Có 8 tham số                       &                      &                   &            & \SetCell[r=9]{} boolean             & \SetCell[r=9]{} Tạo hóa đơn thuê phòng. Trả về true nếu thành công, false nếu thất bại. \\
+&                        & ngayGioBatDau                                    & Date                  & null              &            &                             &                                                                                           \\
+&                        & ngayGioKetThuc                                   & Date                  & null              &            &                             &                                                                                           \\
+&                        & soLuongKhach                                     & int                   & 0              &        &                             &                                                                                           \\
+&                        & ghiChu                                           & String                & null              & 255       &                             &                                                                                           \\
+&                        & ngayHienTai                                      & Date                  & null              &            &                             &                                                                                           \\
+&                        & idPhong                                          & String                   & null              & 20         &                             &                                                                                           \\
+&                        & idKhachHang                                      & String                   & null              & 20         &                             &                                                                                           \\
+&                        & idLoaiDichVu                                     & String                   &   null            & 20         &                             &                         \\                        
+  \end{longtblr}
+\end{adjustwidth}

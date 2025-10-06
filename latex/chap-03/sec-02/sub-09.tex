@@ -1,0 +1,40 @@
+\phantomsection
+\subsubsection{Lớp DiemDanh}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp DiemDanh}\mbox{}
+
+Các thuộc tính của lớp DiemDanh được mô tả như ở \myreftb{tab:class9-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp DiemDanh},
+    label = {tab:class9-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    thoiGianVaoLam      & public        & Date       & Date()     &    &                    &     & Thời gian nhân viên vào làm  \\
+    thoiGianVe          & public        & Date       & Date()     &    & thoi- GianVaoLam     &     & Thời gian nhân viên về \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{\added[id=tml]{Mô tả phương thức của lớp DiemDanh}}\mbox{}
+
+Các phương thức của lớp DiemDanh viên được mô tả như ở \myreftb{tab:class9-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp DiemDanh},
+    label = {tab:class9-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                  & Kiểu truy cập          & Danh sách các tham số                  & Kiểu dữ liệu tham số  & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                   \\
+    \SetCell[r=3]{}ghiNhan- DiemDanh()                & \SetCell[r=3]{}public                 & \SetCell[c=4]{} Có 2 tham số            &                       &                   &            & \SetCell[r=3]{} boolean & \SetCell[r=3]{}Phương thức ghi nhận điểm danh cho nhân viên. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & idNhanVien                            & String                & null              & 20         &                             &  \\
+                                    &                        & thoiGian                             & Date                  & Date()            &            &                             &  \\
+  \end{longtblr}
+\end{adjustwidth}

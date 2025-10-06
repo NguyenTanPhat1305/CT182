@@ -1,0 +1,35 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Tạo lịch chiếu tự động"}
+
+Chức năng "Tạo lịch chiếu tự động" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.7.1} và \myref{fig:5.7.2} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth, height=13cm]{Images/chap-5/ADTaoLichChieu-a.jpg}
+    \caption{Sơ đồ hoạt động "Tạo lịch chiếu tự động"}
+    \label{fig:5.7.1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADTaoLichChieu-b.jpg}
+    \caption{Sơ đồ hoạt động "Tạo lịch chiếu tự động (tiếp theo)"}
+    \label{fig:5.7.2}
+\end{figure}
+
+
+Người thiết kế: Tôn Minh Lộc
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Tạo lịch chiếu tự động" ở \myreftb{tab:2.2.12}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Quản trị viên đăng nhập vào hệ thống và chọn mục "Tạo lịch chiếu" trong phần "Quản lý lịch chiếu". Hệ thống hiển thị giao diện tạo lịch chiếu, yêu cầu quản trị viên chọn ngày cần tạo lịch chiếu. Sau khi chọn ngày, hệ thống sẽ khởi tạo một danh sách rỗng để chứa các thông tin phim cần tạo lịch chiếu. Quản trị viên tiếp tục chọn và nhập các thông tin phim, bao gồm tên phim, giờ chiếu, và các thông tin khác. Sau mỗi lần nhập, quản trị viên có thể chọn tiếp tục hoặc dừng lại nếu đã hoàn tất việc tạo lịch chiếu. \par
+\indent Khi quản trị viên hoàn tất việc nhập thông tin phim, hệ thống sẽ kiểm tra các suất chiếu có thể tạo cho ngày đã chọn. Nếu không có suất chiếu hợp lệ để tạo, hệ thống sẽ thông báo lỗi và yêu cầu quản trị viên quay lại giao diện tạo lịch chiếu. Ngược lại, nếu có các suất chiếu có thể tạo, hệ thống hiển thị danh sách các suất chiếu này. Quản trị viên có thể chọn lưu lịch chiếu nếu đã hoàn tất việc nhập đủ thông tin. Sau khi nhấn lưu, hệ thống sẽ kiểm tra và nếu lưu thành công, một thông báo thành công sẽ được gửi đến quản trị viên. Nếu không thể lưu, hệ thống sẽ thông báo lỗi và quay lại trang quản lý lịch chiếu.\par
+\indent Sau khi lưu thành công các suất chiếu, hệ thống sẽ yêu cầu quản trị viên chọn một trong các tùy chọn tiếp theo: chỉnh sửa suất chiếu, in lịch chiếu, hoặc trở về trang quản lý lịch chiếu. Nếu quản trị viên chọn chỉnh sửa suất chiếu, hệ thống sẽ chuyển hướng sang trang chỉnh sửa. Nếu chọn in lịch chiếu, hệ thống sẽ chuyển sang trang in lịch chiếu. Còn nếu chọn trở về trang quản lý lịch chiếu, hệ thống sẽ quay lại giao diện quản lý lịch chiếu.\par
+
+\noindent
+\textbf{Kết quả:} Tạo tài khoản cho khách hàng thành công.

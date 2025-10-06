@@ -1,0 +1,43 @@
+\phantomsection
+\subsubsection{Lớp BuoiChieuPhim}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp BuoiChieuPhim}\mbox{}
+
+Các thuộc tính của lớp BuoiChieuPhim được mô tả như ở \myreftb{tab:class3-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp BuoiChieuPhim},
+    label = {tab:class3-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    idBCP               & public        & String       & null              & 20          &       &     & ID của buổi chiếu phim  \\
+    tenBCP              & public        & String       & null              & 50          &       &     & Tên của buổi chiếu phim  \\
+    heSoGiaVeTheoBCP    & public        & float       & 0.0                 &            & 0.0     &     & Hệ số giá vé theo buổi chiếu phim \\
+    \added[id=tml]{gioBatDau}    & public        & Time       & null                 &            &      &     & Giờ bắt đầu của buổi chiếu phim \\
+    \added[id=tml]{gioKetThuc}    & public        & Time       & null                 &            &   gioBat- Dau   &     & Giờ kết thúc của buổi chiếu phim \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp BuoiChieuPhim}\mbox{}
+
+Các phương thức của lớp BuoiChieuPhim được mô tả như ở \myreftb{tab:class3-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp BuoiChieuPhim},
+    label = {tab:class3-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức             & Kiểu truy cập          & Danh sách các tham số         & Kiểu dữ liệu tham số & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                   \\
+     layDSBuoi() &  public & \SetCell[c=4]{} Không có tham số &                      &                   &            &  List<Buoi- ChieuPhim> &  Lấy danh sách tất cả các buổi chiếu trong hệ thống. \\
+    \SetCell[r=2]{} layBuoi()   & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số    &                      &                   &            & \SetCell[r=2]{} BuoiChieu- Phim      & \SetCell[r=2]{} Lấy thông tin buổi chiếu dựa trên giờ bắt đầu. \\
+                               &                        & gioBatDau                     & Time                 & null              &            &                             &                                                                                   \\
+  \end{longtblr}
+\end{adjustwidth}

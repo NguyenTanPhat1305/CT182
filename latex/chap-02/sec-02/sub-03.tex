@@ -1,0 +1,96 @@
+\phantomsection
+\subsubsection{Use case "Xem thông tin chi tiết của phim và rạp"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Xem thông tin chi tiết của phim và rạp},
+  label = {tab:2.2.3}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Xem thông tin chi tiết của phim và rạp}\\\hline
+Tóm tắt              & Cho phép người dùng xem các thông tin chi tiết về rạp chiếu phim, thông tin phim, lịch chiếu, khuyến mãi, và các đánh giá, nhận xét phim.\\\hline
+Actor                & Người dùng chưa đăng nhập\\\hline
+Phiên bản            & 1.3\\\hline
+Chịu trách nhiệm     & Thái Phú An\\\hline
+Ngày tạo             & 31/08/2024\\\hline
+Ngày cập nhật        & 15/09/2024\\\hline
+Điều kiện tiên quyết & Người dùng chưa đăng nhập vào hệ thống.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Người dùng truy cập vào trang chủ của hệ thống rạp chiếu phim.
+    \item Hệ thống truy xuất thông tin các phim đang chiếu, sắp chiếu.\\
+          \textbf{Nếu dữ liệu về phim hoặc rạp chiếu không có sẵn thì nhảy đến \textcolor{red}{E1}.}
+    \item Người dùng chọn mục "Xem thông tin chi tiết":\\
+          \textbf{Nếu người dùng muốn xem thông tin phim thì nhảy đến \textcolor{red}{A1}.} \\
+          \textbf{Nếu người dùng muốn xem thông tin rạp chiếu phim thì nhảy đến \textcolor{red}{A2}.} \\
+          \textbf{Nếu người dùng muốn xem thông tin khuyến mãi thì nhảy đến \textcolor{red}{A3}.}
+    \item Hệ thống hiển thị các thông tin truy xuất được cho người dùng.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=1]
+    \item Xem thông tin phim: \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{3}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 3 của kịch bản thường.
+            \item Hệ thống truy xuất thông tin chi tiết của phim như tên phim, mô tả, diễn viên, đạo diễn, thể loại, trailer, các hình ảnh liên quan, lịch chiếu, các phim đánh giá và nhận xét phim.\\
+            \textbf{Nếu người dùng tiếp tục chọn vào "Xem lịch chiếu phim" thì nhảy đến \textcolor{red}{A2}.}\\
+            \textbf{Nếu người dùng tiếp tục chọn vào "Xem đánh giá và nhận xét phim" thì nhảy đến \textcolor{red}{A3}.}
+            \item[] \hspace{-25px} Trở về bước 4 của kịch bản thường.
+          \end{enumerate}
+        \end{enumerate}
+      \end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=2]
+    \item Xem thông tin phim: \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{3}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 3 của kịch bản thường.
+            \item Hệ thống truy xuất thông tin chi tiết của phim như tên phim, mô tả, diễn viên, đạo diễn, thể loại, trailer, các hình ảnh liên quan, lịch chiếu, các phim đánh giá và nhận xét phim.\\
+            \textbf{Nếu người dùng tiếp tục chọn vào "Xem lịch chiếu phim" thì nhảy đến \textcolor{red}{A2}.}\\
+            \textbf{Nếu người dùng tiếp tục chọn vào "Xem đánh giá và nhận xét phim" thì nhảy đến \textcolor{red}{A3}.}
+            \item[] \hspace{-25px} Trở về bước 4 của kịch bản thường.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Xem thông tin rạp chiếu phim: \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{3}
+            \item[] \hspace{-25px} Chuỗi A2 bắt đầu ở bước 3 của kịch bản thường.
+            \item Hệ thống truy xuất thông tin về các rạp chiếu phim, bao gồm địa chỉ, tiện nghi, và các dịch vụ đi kèm.
+            \item[] \hspace{-25px} Trở về bước 4 của kịch bản thường.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Xem thông tin khuyến mãi: \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{3}
+            \item[] \hspace{-25px} Chuỗi A3 bắt đầu ở bước 3 của kịch bản thường.
+            \item Hệ thống truy xuất các chương trình khuyến mãi hiện có, bao gồm các chi tiết về điều kiện tham gia và thời gian áp dụng.
+            \item[] \hspace{-25px} Trở về bước 4 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-2pt]
+    \item Dữ liệu về phim hoặc rạp chiếu không có sẵn: \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{4}
+            \item[] \hspace{-25px} Chuỗi E1 bắt đầu ở bước 3 của kịch bản thường.
+            \item Hệ thống thông báo rằng hiện tại không có thông tin để hiển thị và đề nghị người dùng thử lại sau.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kết quả              & Người dùng có thể xem thông tin chi tiết về phim, rạp chiếu phim, lịch chiếu, khuyến mãi, và các đánh giá nhận xét mà không cần phải đăng nhập vào hệ thống.\\\hline
+\end{longtblr}

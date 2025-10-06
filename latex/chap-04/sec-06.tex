@@ -1,0 +1,75 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Tạo phiên làm việc"}
+
+
+Chức năng "Tạo phiên làm việc" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.6} .
+sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-4/SDTaoPhienLamViec.jpg}
+    \caption{Sơ đồ tuần tự "Tạo phiên làm việc"}
+    \label{fig:4.6}
+\end{figure}
+
+Người thiết kế: Thái Phú An
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Tạo phiên làm việc" ở \myreftb{tab:2.2.10}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép quản trị viên tạo phiên làm việc mới để thực hiện các thao tác quản lý rạp chiếu phim (tạo lịch chiếu, cập nhật thông tin phim, tạo suất chiếu...).
+
+\noindent
+\textbf{Điều kiện tiên quyết:} 
+\begin{itemize}[label={--}]
+    \item Quản trị viên đã đăng nhập vào hệ thống
+    \item Có dữ liệu về các rạp trong huyện
+\end{itemize}
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Quản trị viên chọn chức năng tạo phiên làm việc.
+    \item Hệ thống gọi phương thức layDSRap(idHuyen) để lấy danh sách rạp trong huyện và trả về danh sách các rạp.
+    \item Quản trị viên chọn rạp (idRap) muốn thao tác từ danh sách.
+    \item Hệ thống gọi phương thức taoPhien(idRap, idQTV) để tạo phiên làm việc mới, và trả về kết quả tạo phiên. \\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+    \item Nếu [ketQuaTaoPhien == false] hệ thống hiển thị thông báo lỗi "ID rạp được chọn đang có quản trị viên khác đang thao tác" và không cho phép quản trị viên mới truy cập vào. \\
+        \textbf{[Kết thúc Rẽ nhánh 1]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+    \item Nếu [ketQuaTaoPhien == true] hệ thống hiển thị thông báo tạo phiên thành công. 
+    \item Quản trị viên có thể thực hiện các thao tác trên phiên làm việc (tạo lịch chiếu phim, cập nhật thông tin phim, tạo suất chiếu...).
+    \item Hệ thống gọi phương thức luuPhienLamViec(idQTV, idRap) để lưu thông tin phiên.
+    \item Hệ thống trả về kết quả sao lưu. \\
+        \textbf{[Rẽ nhánh]} \\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.1]}}
+    \item Nếu [ketQuaSaoLuu == false] hiển thị thông báo lỗi và lưu vào log. 
+    \item Quay về giao diện trang quản trị viên. \\
+        \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 2.1]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.2]}}
+    \item Nếu [ketQuaSaoLuu == true] hiển thị thông báo lưu phiên thành công. 
+    \item Quay về giao diện trang quản trị viên.\\
+        \textbf{[Kết thúc Rẽ nhánh 2.2]} \textbf{[Kết thúc Rẽ nhánh 2]} \\
+        \textbf{[Kết thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:}
+
+\noindent
+\textbf{Thành công:}
+\begin{itemize}[label={--}]
+    \item Tạo được phiên làm việc mới cho quản trị viên
+    \item Lưu thông tin phiên vào cơ sở dữ liệu
+    \item Quản trị viên có thể thực hiện các thao tác quản lý
+\end{itemize}
+
+\noindent
+\textbf{Thất bại:}
+\begin{itemize}[label={--}]
+    \item Hiển thị thông báo lỗi phù hợp
+    \item Ghi log lỗi vào hệ thống
+\end{itemize}

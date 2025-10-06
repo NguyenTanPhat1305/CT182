@@ -1,0 +1,57 @@
+\phantomsection
+\subsubsection{Use case "Đăng ký"}
+\setcounter{figure}{0}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Đăng ký},
+  label = {tab:2.2.1}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Đăng ký}\\\hline
+Tóm tắt              & Cho phép người dùng mới tạo tài khoản trên hệ thống để sử dụng các dịch vụ và chức năng mà hệ thống cung cấp.\\\hline
+Actor                & Người chưa đăng nhập\\\hline
+Phiên bản            & 1.3\\\hline
+Chịu trách nhiệm     & Thái Phú An\\\hline
+Ngày tạo             & 31/08/2024\\\hline
+Ngày cập nhật        & 15/09/2024\\\hline
+Điều kiện tiên quyết & Người dùng chưa có tài khoản trên hệ thống.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Người dùng chọn tùy chọn đăng ký trên giao diện.
+    \item Hệ thống hiển thị biểu mẫu đăng ký, bao gồm các trường nhập:
+      \begin{itemize}
+        \item Tên đầy đủ. 
+        \item Tên đăng nhập. 
+        \item Mật khẩu.
+        \item Email. 
+        \item Và các thông tin cần thiết khác.
+      \end{itemize}
+    \item Người dùng điền đầy đủ thông tin vào biểu mẫu đăng ký và nhấn nút đăng ký.
+    \item Hệ thống kiểm tra tính hợp lệ của thông tin đã nhập.\\
+    \textbf{Nếu thông tin đăng ký không hợp lệ thì nhảy đến \textcolor{red}{A1}.}
+    \item Hệ thống gửi email xác nhận hoặc mã OTP qua tin nhắn điện thoại.
+    \item Nguời dùng xác nhận qua email hoặc mã OTP qua tin nhắn điện thoại.
+    \item Hệ thống lưu trữ thông tin người dùng mới vào cơ sở dữ liệu và hiển thị thông báo đăng ký thành công.
+    \item Hệ thống điều hướng người dùng đến trang chủ.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=1]
+    \item Nếu thông tin đăng ký không hợp lệ.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{4}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu từ bước 4 của kịch bản thường.
+            \item Hệ thống hiển thị thông báo lỗi cụ thể.
+            \item[] \hspace{-25px} Trở về bước 3 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\\\hline
+Kết quả              & Người dùng mới tạo tài khoản thành công và có thể đăng nhập vào hệ thống để sử dụng các chức năng theo quyền hạn.\\\hline
+\end{longtblr}

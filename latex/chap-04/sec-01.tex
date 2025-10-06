@@ -1,0 +1,136 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Đặt vé trực tuyến"}
+\setcounter{figure}{0}
+
+Chức năng "Đặt vé trực tuyến" là một trong các chức năng của actor "Khách hàng".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.3}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.1.1} và \myref{fig:4.1.2} 
+sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-4/SDDatVeTrucTuyen-a.jpg}
+    \caption{Sơ đồ tuần tự "Đặt vé trực tuyến"}
+    \label{fig:4.1.1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-4/SDDatVeTrucTuyen-b.jpg}
+    \caption{Sơ đồ tuần tự "Đặt vé trực tuyến (tiếp theo)"}
+    \label{fig:4.1.2}
+\end{figure}
+
+Người thiết kế: Tôn Minh Lộc, Nguyễn Nhựt Linh, Thái Phú An
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Đặt vé trực tuyến" ở \myreftb{tab:2.2.4}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép khách hàng đặt vé xem phim trực tuyến.
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Khách hàng có tài khoản và đã đăng nhập vào hệ thống.
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Chọn chức năng đặt vé trực tuyến.
+    \item Hệ thống gọi phương thức layDSPhim() để lấy danh sách phim đang chiếu.
+    \item CSDL trả về danh sách phim đang chiếu.
+    \item Hệ thống hiển thị giao diện đặt vé trực tuyến.
+    \item Khách hàng chọn phim cần mua vé.
+    \item Hệ thống gọi phương thức xacNhanDoTuoi(idPhim, idNguoiDung) để xác thực độ tuổi của khách hàng.
+    \item Hệ thống trả về kết quả xác thực độ tuổi khách hàng. \\
+    \textbf{[Rẽ nhánh]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1]}} 
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.1]}}
+    \item Nếu [ketQuaXacNhan == false] thông báo không đủ độ tuổi để xem phim, quay về giao diện đặt vé trực tuyến. 
+    \\\replaced[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.1]}}{\textbf{[Kết thúc Rẽ nhánh 1]}} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2]}}
+    \item Nếu [ketQuaXacNhan == true] \deleted{\textbf{[Kết thúc Rẽ nhánh 2]}} \\  
+    \textbf{[Loop 1]} 
+    \item Hiển thị danh sách các ngày có suất chiếu của phim đã chọn.
+    \item Khách hàng chọn ngày cụ thể và rạp.
+    \item Hệ thống gọi phương thức layDSSuatChieu(idRap, ngay, idPhim) để lấy danh sách suất chiếu.
+    \item CSDL trả về danh sách suất chiếu. \\
+    \textbf{[Rẽ nhánh]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.1]}} 
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.1.1]}}
+    \item Nếu [DSSuatChieu == null] hiển thị thông báo không có suất chiếu vào ngày này hãy chọn một ngày khác. \deleted[id=tpa]{\textbf{[Rẽ nhánh 2.1]}} \\
+    \textbf{[Tùy chọn]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Tùy chọn 1]}}
+    \item Khách hàng chọn quay lại, quay lại giao diện trang đặt vé trực tuyến. \\
+    \textbf{[Kết thúc Tùy chọn 1]} \\
+    \added[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.1.1]}} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.1.2]}}
+    \item Nếu [DSSuatChieu != null] hiển thị danh sách suất chiếu. Khách hàng chọn suất chiếu muốn xem. \deleted[id=tpa]{\textbf{[Dừng Loop 1]}} \deleted[id=tpa]{\textbf{[Rẽ nhánh 2.2]}} \\
+    \added[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.1.2]}} \\
+    \added[id=tpa]{\textbf{[Dừng Loop 1]}}
+    \item Hệ thống gọi phương thức layIDPhongChieu() để lấy ID phòng chiếu.
+    \item Trả về ID phòng chiếu.
+    \item Hệ thống gọi phương thức layBanDoChoNgoiTheoPC(idPhongChieu, idSuatChieu) để lấy bản đồ chỗ ngồi.
+    \item Hệ thống trả về và hiển thị bản đồ chỗ ngồi của phòng chiếu với thông tin đầy đủ. \\
+    \textbf{[Loop 2]} 
+    \item Khách hàng chọn danh sách các ghế muốn đặt.
+    \item Hệ thống gọi phương thức taoPhieuDatVe(idNguoiDung, DSIDGhe, idSuatChieu) để tạo phiếu đặt vé cho khách hàng.
+    \item Hệ thống trả về kết quả tạo phiếu đặt vé. \\
+    \textbf{[Rẽ nhánh]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.2]}} 
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.2.1]}} 
+    \item Nếu [ketQuaTaoPDV == false] hệ thống trả về thông báo một trong các chỗ ngồi đã được giữ hoặc thanh toán. \\
+    \replaced[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.2.1]}}{\textbf{[Rẽ nhánh 2.3]}} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.2.2]}} 
+    \item Nếu [ketQuaTaoPDV == true] hệ thống gọi phương thức layDSLoaiDAV() để lấy danh sách đồ ăn vặt.
+    \item CSDL trả về danh sách đồ ăn vặt.
+    \item Hệ thống hiển thị danh sách đồ ăn vặt. \\ \deleted[id=tpa]{\textbf{[Dừng Loop 2]} \textbf{[Rẽ nhánh 2.4]}}
+    \added[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.2.2]}} \\
+    \added[id=tpa]{\textbf{[Dừng Loop 2]}} \\
+    \textbf{[Tùy chọn]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Tùy chọn 2]}}
+    \item Chọn các loại cùng với số lượng đồ ăn vặt và nước uống khả dụng.
+    \item Hệ thống gọi phương thức thietLapDSCTDDA(DSLoaiDAV, DSSoLuong) và taoDSCTDDA(DSLoaiDAV, DSSoLuong) để tạo danh sách chi tiết đồ ăn vặt. \\
+    \textbf{[Kết thúc Tùy chọn 2]}
+    \item Hệ thống gọi phương thức layDSCTKMTheoNgay(ngayHienTai) để lấy danh sách chương trình khuyến mãi trong ngày.
+    \item CSDL trả về danh sách chương trình khuyến mãi. \\
+    \textbf{[Rẽ nhánh]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.3]}} 
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.3.1]}} 
+    \item Nếu [DSCTKM == null] không áp dụng chương trình khuyến mãi. \\
+    \replaced[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.3.1]}}{\textbf{[Rẽ nhánh 2.6]}} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.3.2]}}
+    \item Nếu [DSCTKM != null] hệ thống gọi phương thức apDungCacCTKM(DSIDCTKM) để áp dụng các chương trình khuyến mãi trong danh sách chương trình khuyến mãi. \\
+    \replaced[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.3.2]}}{\textbf{[Rẽ nhánh 2.6]}} \\
+    \textbf{[Tùy chọn]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Tùy chọn 3]}}
+    \item Khách hàng nhập số lượng điểm thưởng cần áp dụng và nhấn nút tiếp tục.
+    \item Hệ thống gọi phương thức apDungDiemThuong(diemThuongApDung) để áp dụng điểm thưởng. \\ \textbf{[Kết thúc Tùy chọn 3]}
+    \item Hệ thống gọi phương thức tinhDiemTichLuy() và tinhTongTien() để tính điểm tích lũy và tổng tiền.
+    \item Hệ thống trả về điểm tích lũy và tổng tiền.
+    \item Hệ thống gọi phương thức xemPhieuDatVe() để lấy thông tin của phiếu đặt vé.
+    \item Hệ thống hiển thị thông tin phiếu đặt vé. \\
+    \textbf{[Loop 3]} \\
+    \textbf{[Tùy chọn]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Tùy chọn 4]}}
+    \item Khách hàng muốn hủy thanh toán, chọn quay lại.
+    \item Hệ thống gọi phương thức xoaPhieuDatVe() để xóa phiếu đặt vé và phương thức xoaDSVe() để xóa danh sách vé.
+    \item Quay về giao diện trang đặt vé trực tuyến. \\ \textbf{[Kết thúc Tùy chọn 4]}
+    \item Khách hàng chọn thanh toán.
+    \item Hệ thống hiển thị giao diện trang thanh toán.
+    \item Khách hàng chọn ngân hàng và nhập số tài khoản.
+    \item Hệ thống gọi phương thức thanhToanTrucTuyen(tongTien, soTaiKhoan, nganHang) để tiến hành thanh toán.
+    \item Hệ thống trả về kết quả thanh toán. \\
+    \textbf{[Rẽ nhánh]} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.4]}} 
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.4.1]}}
+    \item Nếu [ketQuaThanhToan == true] hệ thống gọi phương thức taoHoaDon(IDPhieuDatVe) để tạo hóa đơn, suDungDiemThuong(phieuDatVe) để sử dụng điểm thưởng và tichLuyDiem(phieuDatVe) để tích lũy thêm điểm thưởng mới.
+    \item Hệ thống hiển thị thông báo thanh toán thành công. \\
+    \replaced[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.4.1]}}{\textbf{[Rẽ nhánh 2.7]}} \\
+    \added[id=tpa]{\textbf{[Bắt đầu Rẽ nhánh 1.2.4.2]}}
+    \item Nếu [ketQuaThanhToan == false] hệ thống hiển thị thông báo thanh toán thất bại. \\
+    \textbf{[Dừng Loop 3]} \\
+    \replaced[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1.2.4.2]}}{\textbf{[Rẽ nhánh 2.8]}} \\
+    \added[id=tpa]{\textbf{[Kết thúc Rẽ nhánh 1]}} \\ 
+    \added[id=tpa]{\textbf{[Kết thúc]}}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Khách hàng có thể đặt vé và thanh toán trực tuyến.

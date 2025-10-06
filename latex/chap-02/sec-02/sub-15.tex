@@ -1,0 +1,65 @@
+\phantomsection
+\subsubsection{Use case "Xoá suất chiếu"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Xoá suất chiếu},
+  label = {tab:2.2.15}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Xóa suất chiếu}\\\hline
+Tóm tắt              & Cho phép quản trị viên xóa suất chiếu.\\\hline
+Actor                & Quản trị viên\\\hline
+Phiên bản            & 1.2\\\hline
+Chịu trách nghiệm    & Ngô Thị Thu Thảo\\\hline
+Ngày tạo             & 24/10/2024\\\hline
+Ngày cập nhật        & 12/11/2024\\\hline
+Điều kiện tiên quyết & Quản trị viên đã đăng nhập được vào hệ thống. \\
+& Quản trị viên đã tạo phiên làm việc.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Quản trị viên chọn chức năng xóa suất chiếu trong quản lý suất chiếu.
+    \item Hệ thống hiển thị danh sách thông tin của các suất chiếu.
+    \item Quản trị viên chọn suất chiếu cần xóa.
+    \item Hệ thống hiển thị thông tin suất chiếu muốn xóa và hỏi xác nhận.\\
+    \textbf{Nếu quản trị không muốn xoá xuất chiếu thì nhảy đến \textcolor{red}{A1}.}
+    \item Quản trị viên xác nhận thao tác xóa.
+    \item Hệ thống tiến hành xóa suất chiếu:\\
+    \textbf{Nếu xóa suất chiếu không thành công không thành công \textcolor{red}{E1}.}
+    \item Hệ thống hiển thị thông báo xoá suất chiếu thành công.
+    \item Điều hướng quản trị viên quay lại trang quản lý suất chiếu.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-5pt]
+    \item Quản trị không muốn xoá xuất chiếu. \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{4}
+            \item[]
+                  \hspace{-25px} Chuỗi A1 bắt đầu từ bước 4 trong kịch bản thường.
+            \item Quản trị viên chọn "Không"
+            \item[] \hspace{-25px} Trở về bước 2 của kịch bản thường
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-5pt]
+    \item Xóa suất chiếu không thành công. \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{6}
+            \item[]
+                  \hspace{-25px} Chuỗi E1 bắt đầu từ bước 6 trong kịch bản thường.
+            \item Hệ thống hiển thị thông báo lỗi xoá suất chiếu.
+            \item[] \hspace{-25px} Usecase kết thúc thất bại.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kết quả              & Quản trị viên xóa suất chiếu thành công. \\\hline
+\end{longtblr}

@@ -1,0 +1,63 @@
+\phantomsection
+\subsubsection{Use case "Hoàn vé trực tuyến"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Hoàn vé trực tuyến},
+  label = {tab:2.2.5}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Hoàn vé trực tuyến}\\\hline
+Tóm tắt              & Use case này cho phép khách hàng hoàn vé đã đặt trên hệ thống trước thời hạn quy định.\\\hline
+Actor                & \replaced[id=nnl]{Khách hàng}{ Khán giả online}\\\hline
+Phiên bản            & 1.6\\\hline
+Chịu trách nhiệm    & Nguyễn Nhựt Linh\\\hline
+Ngày tạo             & 02/09/2024\\\hline
+Ngày cập nhật        & 28/11/2024\\\hline
+Điều kiện tiên quyết & Người dùng đã có tài khoản, đã đăng nhập vào hệ thống bằng tài khoản \replaced[id=nnl]{khách hàng}{ khán giả online} và đã đặt vé trên hệ thống.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Sau khi đăng nhập, khách hàng chọn chức năng hoàn vé.\\
+    \textbf{Nếu đã hết lượt hoàn vé thì nhảy đến \textcolor{red}{E1}.}
+    \item Hệ thống hiển thị danh sách các vé đã đặt.
+    \item Khách hàng chọn vé muốn hoàn và chọn “Yêu cầu hoàn vé”.
+    \item Hiển thị giao diện lý do hoàn vé.
+    \item Khách hàng chọn lý do hoàn vé và chọn gửi.
+    \item Hệ thống hiển thị thông báo để hỏi khách hàng có chắc chắn muốn hoàn vé này không.\\
+    \textbf{Nếu khách hàng chọn không đồng ý hoàn vé thì nhảy đến \textcolor{red}{A1}.}
+    \item Khách hàng chọn xác nhận hoàn vé.
+    \item Nếu có quy định về hoàn tiền, hệ thống sẽ thực hiện quá trình hoàn tiền. Đồng thời, cập nhật trạng thái vé thành "Đã hoàn vé", trừ điểm thưởng (nếu có).
+    \item Hệ thống ghi nhận lại yêu cầu hoàn vé.
+    \item Hệ thống hiển thị thông báo hoàn vé thành công.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=1]
+    \item Khách hàng không muốn hoàn vé này.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{6}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 6 của kịch bản thường.
+            \item[] \hspace{-25px} Trở về bước 2 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\begin{minipage}{\linewidth}
+\begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-2pt]
+    \item Đã hết lượt hoàn vé.\\
+          \vspace{-1.5em} \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{1}
+            \item[] \hspace{-25px} Chuỗi E1 bắt đầu ở bước 1 của kịch bản thường.
+            \item Hệ thống kiểm tra thấy tài khoản đã hết lượt hoàn vé và thông báo cho khách hàng.
+            \item Điều hướng về trang chủ hệ thống.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kết quả              & Hoàn vé thành công.\\\hline
+\end{longtblr}

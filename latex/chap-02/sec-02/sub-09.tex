@@ -1,0 +1,69 @@
+\phantomsection
+\subsubsection{Use case "Hoàn vé trực tiếp cho khách hàng"}
+
+\begin{longtblr}[
+    caption = {Đặc tả use case Hoàn vé trực tiếp cho khách hàng},
+    label = {tab:2.2.9}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+    \hline
+    \textbf{Tên use case} & \textbf{Hoàn vé trực tiếp cho khách hàng}\\
+    \hline
+    Tóm tắt              & Cho phép nhân viên hoàn vé trực tiếp cho khách hàng \\
+    \hline
+    Actor                & Nhân viên tại quầy\\
+    \hline
+    Phiên bản            & 1.3\\
+    \hline
+    Chịu trách nhiệm     & Trần Hải Nhân\\
+    \hline
+    Ngày tạo             & 31/08/2024\\
+    \hline
+    Ngày cập nhật        & 24/11/2024\\
+    \hline
+    Điều kiện tiên quyết & Nhân viên tại quầy đã đăng nhập thành công vào hệ thống, khách hàng đã đặt vé thành công và có sự cố diễn ra buộc phải hủy vé.\\
+    \hline
+    Kịch bản thường      &
+    \begin{minipage}{\linewidth}
+    \begin{enumerate}[itemsep=-2pt]
+        \item Nhân viên chọn mục Hoàn vé trong mục Quản lý khách hàng.
+        \item Nhân viên nhập thông tin hóa đơn cần hoàn, sau đó nhấn nút tiếp tục.\\
+        \textbf{Nếu thông tin hoá đơn không tồn tại thì nhảy đến \textcolor{red}{A1}.}\\
+        \textbf{Nếu suất chiếu trên hóa đơn không phải là suất chiếu cần hoàn thì nhảy đến \textcolor{red}{A2}.}
+        \item Nhân viên chọn lý do hoàn vé phù hợp, sau đó nhấn vào nút hoàn vé.
+        \item Hệ thống hiển thị lượng tiền hoàn cho khách, sau đó thông báo giao dịch hoàn tiền đã được thực hiện thành công.
+        \item Hệ thống điều hướng về trang hoàn vé cho khách hàng.  
+    \end{enumerate}
+    \end{minipage}
+    \\\hline
+    Kịch bản thay thế    &
+    \begin{minipage}{\linewidth}
+        \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-5pt, start=1]
+            \item Thông tin hóa đơn không tồn tại. \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{2}
+                    \item[]
+                        \hspace{-25px} Chuỗi A1 bắt đầu ở bước 2 của kịch bản thường.
+                    \item Hệ thống xuất ra thông báo, hoá đơn bạn tìm kiếm không tồn tại.
+                    \item[]
+                        \hspace{-25px} Trở về bước 2 của kịch bản thường.
+                \end{enumerate}
+            \item Suất chiếu trên hóa đơn không phải là suất chiếu cần hoàn. \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{2}
+                    \item[]
+                        \hspace{-25px} Chuỗi A2 bắt đầu ở bước 2 của kịch bản thường.
+                    \item Hệ thống xuất ra thông báo, suất chiếu hiện tại không phải là suất chiếu cần hoàn.
+                    \item[]
+                        \hspace{-25px} Trở về bước 5 của kịch bản thường.
+                \end{enumerate}
+        \end{enumerate}
+    \end{minipage}
+    \\
+    \hline
+    Kịch bản lỗi  & \\
+    \hline
+    Kết quả & Hoàn vé trực tiếp cho khách hàng thành công. \\
+    \hline
+\end{longtblr}

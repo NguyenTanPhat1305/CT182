@@ -1,0 +1,31 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Tạo suất chiếu thủ công"}
+
+Chức năng "Tạo suất chiếu thủ công" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.8} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADTaoSuatChieuThuCong.jpg}
+    \caption{Sơ đồ hoạt động "Tạo suất chiếu thủ công"}
+    \label{fig:5.8}
+\end{figure}
+
+
+Người thiết kế: Thái Phú An
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Tạo suất chiếu \deleted[id=tpa]{thủ công}" ở \myreftb{tab:2.2.13}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Quản trị viên sau khi đăng nhập vào hệ thống và tạo phiên làm việc thì chọn chức năng "Thêm suất chiếu mới" ở giao diện quản lý. Hệ thống sẽ chuyển hướng đến giao diện trang tạo suất chiếu. \\
+\indent Hệ thống sẽ tiến hành lấy ID rạp từ phiên làm việc của quản trị viên. Sau đó hệ thống sẽ lấy các thông tin cần thiết từ CSDL bao gồm: danh sách phim, danh sách hình thức chiếu và danh sách phòng chiếu của rạp tương ứng. Tất cả thông tin này sẽ được hiển thị lên form tạo suất chiếu. \\
+\indent Quản trị viên sẽ chọn các thông tin cần thiết cho suất chiếu mới bao gồm: chọn phim từ danh sách phim có sẵn, chọn hình thức chiếu (2D, 3D,...), chọn phòng chiếu và nhập thời gian bắt đầu. Sau khi hoàn tất việc chọn các thông tin, quản trị viên nhấn nút "Thêm suất chiếu". \\
+\indent Hệ thống sẽ xác định buổi chiếu dựa vào thời gian bắt đầu đã nhập để tính toán hệ số giá vé. Sau đó hệ thống sẽ tiến hành thêm suất chiếu mới với các thông tin đã được cung cấp vào CSDL. \\
+\indent Nếu quá trình thêm suất chiếu thành công, hệ thống sẽ hiển thị thông báo "Thêm suất chiếu thành công". Trong trường hợp thêm suất chiếu thất bại, hệ thống sẽ hiển thị thông báo lỗi và lưu lại log lỗi. \\
+\indent Sau khi hoàn tất, quản trị viên có thể chọn quay lại trang quản lý hoặc tiếp tục tạo suất chiếu mới khác. \\
+
+\noindent
+\textbf{Kết quả:} Suất chiếu mới được tạo thành công và lưu vào hệ thống với đầy đủ thông tin về phim, hình thức chiếu, phòng chiếu, thời gian bắt đầu và buổi chiếu. Quản trị viên có thể tiếp tục tạo thêm suất chiếu khác hoặc quay về trang quản lý.

@@ -1,0 +1,28 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Tạo tài khoản cho khách hàng"}
+
+Chức năng "Tạo tài khoản cho khách hàng" là một trong các chức năng của actor "Nhân viên tại quầy".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.6}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.4} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADTaoTaiKhoanChoKhachHang.jpg}
+    \caption{Sơ đồ hoạt động "Tạo tài khoản cho khách hàng"}
+    \label{fig:5.4}
+\end{figure}
+
+
+Người thiết kế: Trần Hải Nhân
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Tạo tài khoản cho khách hàng" ở \myreftb{tab:2.2.7}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Nhân viên tại quầy đăng nhập vào hệ thống và chọn mục "Tạo tài khoản khách hàng" trong phần "Quản lý khách hàng". Hệ thống sau đó sẽ chuyển hướng đến giao diện "Tạo tài khoản cho khách hàng" và hiển thị biểu mẫu yêu cầu nhập các thông tin cần thiết để tạo tài khoản như: email, số điện thoại, họ tên, ngày sinh, giới tính và nơi gửi mật khẩu cho khách hàng. \par
+\indent Khi các thông tin đã được nhập đầy đủ, nhân viên nhấn nút tạo tài khoản. Hệ thống sẽ kiểm tra tính hợp lệ của các thông tin như email, số điện thoại và mật khẩu. Nếu thông tin hợp lệ, hệ thống sẽ tiếp tục tạo tài khoản và gửi mật khẩu đến nơi đã chọn (số điện thoại hoặc email), nếu không hợp lệ hệ thống sẽ thông báo lỗi nhập liệu cụ thể và cho nhân viên nhập lại. Nếu tài khoản được tạo thành công, hệ thống sẽ gửi thông báo cho nhân viên rằng tài khoản đã được tạo thành công. Ngược lại, nếu tài khoản đã tồn tại, hệ thống sẽ gửi thông báo lỗi tương ứng. \par
+\indent Sau khi nhận được thông báo từ hệ thống, nhân viên có thể chọn tiếp tục tạo tài khoản cho khách hàng hoặc thoát. Nếu nhân viên chọn tiếp tục, hệ thống sẽ quay lại giao diện tạo tài khoản để nhân viên có thể tạo tài khoản cho khách hàng mới. Nếu nhân viên chọn thoát, hệ thống sẽ thoát khỏi quá trình tạo tài khoản và quay về giao diện trang chủ. \par
+
+\noindent
+\textbf{Kết quả:} Tạo tài khoản cho khách hàng thành công.

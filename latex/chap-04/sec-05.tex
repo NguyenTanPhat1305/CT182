@@ -1,0 +1,113 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Đặt vé trực tiếp cho khách hàng"}
+
+Chức năng "Đặt vé trực tiếp cho khách hàng" là một trong các chức năng của actor "Nhân viên tại quầy".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.6}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.5a} và \myref{fig:4.5b}
+sau:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth, height=18cm]{Images/chap-4/SDDatVeTrucTiepChoKhachHang-a.jpg}
+  \caption{Sơ đồ tuần tự "Đặt vé trực tiếp cho khách hàng"}
+  \label{fig:4.5a}
+\end{figure}
+
+\newpage  % Chuyển sang trang mới
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{Images/chap-4/SDDatVeTrucTiepChoKhachHang-b.jpg}
+  \caption{Sơ đồ tuần tự "Đặt vé trực tiếp cho khách hàng (tiếp theo)"}
+  \label{fig:4.5b}
+\end{figure}
+
+
+
+Người thiết kế: Trần Hải Nhân
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Đặt vé trực tiếp cho khách hàng" ở \myreftb{tab:2.2.8}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép nhân viên tại quầy đặt vé trực tiếp cho khách hàng.
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Nhân viên tại quầy đã đăng nhập thành công vào hệ thống.
+
+\noindent
+\textbf{Trình tự thực hiện:} 
+\begin{enumerate}
+  \item Nhân viên tại quầy đăng nhập vào hệ thống, sau đó chọn chức năng Đặt vé trong mục Quản lý khách hàng.
+  \item Hệ thống tiến hành lấy ID rạp làm việc của nhân viên thông qua phương thức layIDRapLamViec(), sau đó gọi phương thức layDSSCConCho(idRap, ngayGioHienTai) để hiển thị danh sách suất chiếu (DSSuatChieu) theo rạp và thời gian hiện tại.\\
+    \textbf{[Rẽ nhánh]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+  \item Nếu [DSSuatChieu == null], hệ thống hiển thị thông báo không có suất chiếu và quay lại trang chủ. \\
+    \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 1]}}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+  \item Ngược lại, nếu [DSSuatChieu != null], hệ thống hiển thị danh sách suất chiếu.
+  \item Nhân viên chọn phim và suất chiếu (idSuatChieu) theo yêu cầu của khách hàng. 
+  \item Hệ thống gọi phương thức layIDPhongChieu() để lấy idPhongChieu từ suất chiếu đã chọn.
+  \item \replaced[id=thn]{Hệ thống dùng idPhongChieu để lấy bản đồ chỗ ngồi có thông tin đầy đủ thông qua phương thức layBanDoChoNgoi(idPhongChieu, idSuatChieu), bên trong gọi thêm phương thức con là layDSVe(idSuatChieu) với mục tiêu là để xét xem các ghế đã có ai mua hoặc giữ chỗ hay chưa.
+  }{Hệ thống lấy bản đồ chỗ ngồi thông qua phương thức layBanDoChoNgoi(idPhongChieu, idSuatChieu), đồng thời gọi phương thức layDSVe(idSuatChieu) để kiểm tra trạng thái của các ghế.}\\
+    \textbf{[Loop]}
+  \item Nhân viên chọn các chỗ ngồi khả dụng theo yêu cầu của khách hàng và thu được danh sách ID các ghế (DSIDGhe), sau đó nhấn nút tiếp tục.
+  \item Hệ thống tạo phiếu đặt vé bằng cách gọi phương thức taoPhieuDatVe(DSIDGhe, idSuatChieu), bên trong gọi phương thức taoDSVe(DSIDGhe, idSuatChieu) để tạo danh sách vé tương ứng với chỗ ngồi khách hàng đã chọn.\\
+    \textbf{[Rẽ nhánh]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.1]}}
+  \item Nếu phiếu đặt vé tạo thất bại [ketQuaTaoPDV == false], hệ thống thông báo một trong các ghế đã được giữ hoặc thanh toán, quay lại vòng lặp.\\
+    \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 2.1]}}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.2]}}
+  \item Nếu phiếu đặt vé tạo thành công [ketQuaTaoPDV == true], thì \textbf{[Dừng Loop]}.\\
+    \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 2.2]}} 
+  \item Hệ thống gọi phương thức layDSLoaiDAV() để lấy danh sách đồ ăn vặt và nước uống, sau đó hiển thị trên giao diện.\\
+    \textbf{[Rẽ nhánh]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.3]}}
+  \item \replaced[id=thn]{Nếu khách hàng muốn mua đồ ăn vặt và nước uống thì nhân viên tiến hành chọn loại đồ ăn vặt, nước uống và số lượng tương ứng theo yêu cầu của khách hàng, các giá trị này sẽ được lưu vào hai danh sách tương ứng, đó là: DSLoaiDAV chứa đồ ăn vặt đã chọn và DSSoLuong chứa số lượng của từng món tương ứng với DSLoaiDAV. }{Nếu khách hàng chọn mua đồ ăn, nhân viên chọn loại đồ ăn và số lượng, lưu vào DSLoaiDAV và DSSoLuong, rồi nhấn tiếp tục. Hệ thống gọi thietLapDSCTDDA(DSLoaiDAV, DSSoLuong) để thiết lập chi tiết đặt đồ ăn.}\\
+  \item \added[id=thn]{Kế đến, nhân viên bấm nút tiếp tục, hệ thống sẽ gọi phương thức thietLapDSCTDDA(DSLoaiDAV, DSSoLuong) để thiết lập chi tiết đặt đồ ăn cho phiếu đặt vé, phương thức này có gọi phương thức con là taoDSCTDDA(DSLoaiDAV, DSSoLuong) để tạo dữ liệu trong lớp ChiTietDatDoAn.}\\  
+    \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 2.3]}}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.4]}}
+  \item Nếu khách hàng không mua đồ ăn, nhân viên nhấn nút bỏ qua.\\
+    \textbf{[Kết thúc Rẽ nhánh 2.4]}
+  \item Hệ thống gọi phương thức layCTKM(ngayGioHienTai) để lấy chương trình khuyến mãi. \\
+    \textbf{[Rẽ nhánh]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.5]}}
+  \item Nếu có chương trình khuyến mãi [CTKM != null], hệ thống áp dụng chương trình khuyến mãi vào phiếu đặt vé.\\
+    \textbf{[Kết thúc Rẽ nhánh 2.5]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.6]}}
+  \item Ngược lại, nếu không có chương trình khuyến mãi [CTKM == null], thì không làm gì cả.\\ 
+    \textbf{[Kết thúc Rẽ nhánh 2.6]}
+  \item Hệ thống hiển thị giao diện áp dụng điểm thưởng cho khách hàng, khởi tạo các biến: khachHang = null, diemThuongApDung = 0, diemTichLuy = 0.\\
+    \textbf{[Rẽ nhánh]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.7]}}
+  \item \replaced[id=thn]{Nếu khách hàng đã có tài khoản và muốn tích lũy điểm thì cần cung cấp thông tin về số điện thoại (sđtKH), nhân viên sẽ nhập dữ liệu này vào, rồi nhấn nút OK. Hệ thống sẽ tiến hành tìm khách hàng thông qua phương thức layKH(sđtKH) rồi gán vào biến khachHang.}{Nếu khách hàng có tài khoản và muốn tích điểm, nhân viên nhập số điện thoại (sđtKH), hệ thống tìm khách hàng và hiển thị thông tin, xác nhận với khách hàng. Sau khi xác nhận, hệ thống gọi phương thức thietLapIDKH(idKH).}
+  \item \added[id=thn]{Dựa trên giá trị của biến khachHang, hệ thống sẽ hiển thị ra thông tin về số điện thoại và điểm thưởng của khách hàng cho nhân viên, để xác nhận lại thông tin với khách hàng. Sau đó, hệ thống tiến hành thiết lập ID của khách hàng vào phiếu đặt vé bằng cách gọi phương thức thietLapIDKH(idKH).}\\
+    \textbf{[Tùy chọn]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2.7.1]}}
+  \item \replaced[id=thn]{Nếu khách hàng muốn áp dụng điểm thưởng thì nhân viên tiến hành nhập điểm thưởng khả dụng theo yêu cầu của khách hàng (gán vào biến diemThuongApDung) sau đó, hệ thống sẽ gọi phương thức apDungDiemThuong(diemThuongApDung) để áp dụng điểm thưởng cho phiếu đặt vé.}{Nếu khách hàng muốn áp dụng điểm thưởng, nhân viên nhập điểm thưởng và hệ thống gọi phương thức apDungDiemThuong(diemThuongApDung).}\\
+    \textbf{[Kết thúc Tùy chọn 2.7.1]}
+  \item Hệ thống gọi phương thức tinhDiemTichLuy() và gán vào diemTichLuy.\\
+    \textbf{[Kết thúc Rẽ nhánh 2.7]} \\
+    \textbf{[Bắt đầu Rẽ nhánh 2.8]}
+  \item Nếu khách hàng không tích điểm, nhân viên nhấn nút bỏ qua. \\
+    \textbf{[Kết thúc Rẽ nhánh 2.8]}
+  \item Hệ thống gọi phương thức tinhTongTien() và xemPhieuDatVe() để hiển thị tổng tiền và chi tiết phiếu đặt vé để xác nhận với khách hàng.\\
+    \textbf{[Tùy chọn]} \\
+    \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1]}}
+  \item Nếu khách hàng đã thanh toán thành công, nhân viên tiến hành nhấn vào nút thanh toán. Lúc này hệ thống sẽ gọi phương thức taoHoaDonDatVe(idPhieuDatVe, idNhanVien) để tạo ra hóa đơn có người lập là nhân viên đang thao tác.\\
+    \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1.1]}}
+  \item \replaced[id=thn]{Nếu biến [khachHang != null], tức khách hàng đã cấp đủ thông tin, thì hệ thống sẽ tiến hành gọi hai phương thức tichLuyDiem(diemTichLuy) và suDungDiemThuong(diemThuongApDung) để tích lũy điểm và áp dụng điểm thưởng vào tài khoản của khách hàng.}{Nếu [khachHang != null], hệ thống gọi tichLuyDiem(diemTichLuy) và suDungDiemThuong(diemThuongApDung).}\\
+    \added[id=thn]{\textbf{[Kết thúc Tùy chọn 1.1]}}
+  \item \replaced[id=thn]{Sau khi tạo hóa đơn, hệ thống xuất ra thông báo đã thanh toán hóa đơn thành công.}{Sau khi thanh toán, hệ thống xuất thông báo thanh toán thành công và nhân viên nhấn nút in hóa đơn. Hệ thống gọi phương thức inHoaDon() và thông báo in thành công.}
+  \item \added[id=thn]{Tiếp đến, nhân viên nhấn vào nút in hóa đơn, hệ thống tiến hành gọi phương thức inHoaDon() và trả về thông báo in hóa đơn thành công.}\\
+    \added[id=thn]{\textbf{[Kết thúc Tùy chọn 1]}}\\
+    \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2]}}
+  \item \replaced[id=thn]{Khi khách hàng muốn hủy thanh toán (vì lý do gì đó), nhân viên bấm vào nút hủy thanh toán, hệ thống sẽ tiến hành gọi phương thức xoaPhieuDatVe(), phương thức này gọi phương thức con là xoaDSVe() để tiến hành xóa phiếu đặt vé và danh sách vé tương ứng trong phiếu đặt vé, nhằm trả chỗ lại cho người khác có thể đặt.}{Nếu khách hàng muốn hủy thanh toán, nhân viên nhấn nút hủy thanh toán, hệ thống gọi phương thức xoaPhieuDatVe() để hủy phiếu đặt vé và trả chỗ lại. Hệ thống thông báo hủy thành công.}
+  \item \added[id=thn]{Hệ thống xuất ra thông báo đã hủy thanh toán thành công.}\\
+    \added[id=thn]{\textbf{[Kết thúc Tùy chọn 2]}}
+  \item Hệ thống điều hướng về trang đặt vé.\\ 
+    \textbf{[Kết thúc Rẽ nhánh 2]} \\
+    \textbf{[Kết thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Nhân viên đã đặt vé trực tiếp thành công cho khách hàng.

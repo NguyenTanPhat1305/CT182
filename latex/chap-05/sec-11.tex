@@ -1,0 +1,28 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Thống kê doanh thu"}
+
+Chức năng "Thống kê doanh thu" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.11} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADThongKeKinhDoanh.jpg}
+    \caption{Sơ đồ hoạt động "Thống kê doanh thu"}
+    \label{fig:5.11}
+\end{figure}
+
+
+Người thiết kế: Ngô Thị Thu Thảo
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Thống kê doanh thu" ở \myreftb{tab:2.2.17}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Đầu tiên, quản trị viên chọn chức năng thống kê doanh thu, hệ thống hiển thị giao diện tương ứng. Tại đây, quản trị viên có thể lựa chọn một trong hai phương thức: thống kê theo phim hoặc theo rạp. Nếu chọn thống kê theo phim, hệ thống cung cấp danh sách các phim để quản trị viên lựa chọn mã phim cụ thể. Ngược lại, nếu chọn thống kê theo rạp, hệ thống hiển thị danh sách các rạp để quản trị viên chọn mã rạp phù hợp. \par
+\indent Tiếp theo, sau khi đã chọn phương thức thống kê, quản trị viên tiếp tục lựa chọn hình thức thống kê: theo ngày, tháng, hoặc năm. Dựa trên lựa chọn này, hệ thống thực hiện xử lý và trả về kết quả thống kê. Nếu không có dữ liệu phù hợp, hệ thống hiển thị thông báo rằng không có thông tin thống kê và chuyển về trang chủ. Ngược lại, nếu có dữ liệu, hệ thống thông báo thống kê thành công và trình bày kết quả một cách chi tiết. \par
+\indent Cuối cùng, quản trị viên có quyền chọn quay lại trang chủ nếu không muốn xử lý thêm. Ngoài ra, nếu cần, quản trị viên có thể chọn in kết quả thống kê, nếu chọn in thì hệ thống sẽ chuyển sang giao diện in, hoàn tất quy trình. \par
+
+\noindent
+\textbf{Kết quả:} Tạo tài khoản cho khách hàng thành công.

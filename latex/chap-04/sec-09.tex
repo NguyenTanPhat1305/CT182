@@ -1,0 +1,64 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Cập nhật suất chiếu"}
+
+Chức năng "Cập nhật suất chiếu" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.9} 
+sau:
+
+\begin{figure}[H]
+      \centering
+      %\includegraphics[width=1\linewidth]{Images/chap-4/SDCapNhatSuatChieu.jpg}
+      \includegraphics[width=1\linewidth]{Images/chap-4/SDCapNhatSuatChieu.jpg}
+      \caption{Sơ đồ tuần tự "Cập nhật suất chiếu"}
+      \label{fig:4.9}
+\end{figure}
+
+Người thiết kế: Tôn Minh Lộc
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Cập nhật suất chiếu" ở \myreftb{tab:2.2.14}
+
+\noindent
+\textbf{Mô tả chức năng:} Cập nhật suất chiếu
+
+\noindent
+\textbf{Điều kiện tiên quyết:} 
+Quản trị viên đã đăng nhập thành công vào hệ thống.
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Quản trị viên đăng nhập vào hệ thống, sau đó chọn mục Cập nhật suất chiếu trong mục Quản lý lịch chiếu.
+    \item Hệ thống sẽ gọi phương thức: layIDRapTrongPhien(idQTV) để lấy id rạp trong phiên của quản trị viên (idRap).
+    \item Sau đó hệ thống sẽ gọi đồng thời cả hai phương thức, đó là: layDSPhongChieu(idRap) dùng để lấy danh sách phòng chiếu theo id rạp (DSPhongChieuTheoRap), và layDSPhim() đùng dể lấy danh sách phim (DSPhim). 
+    \item Hệ thống hiển thị giao diện Cập nhật suất chiếu, nơi quản trị viên có thể chọn ngày có suất chiếu cần cập nhật.\\
+        \textbf{[Loop 1]}
+    \item Quản trị viên chọn ngày (ngayChieu) có suất chiếu cần cập nhật.
+    \item Hệ thống gọi phương thức layDSSuatChieu(DSPhongChieuTheoRap, ngayChieu) để lấy danh sách suất chiếu (DSSuatChieu).\\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+    \item Nếu [DSSuatChieu == null]. Gửi thông báo không có suất chiếu tại rạp cho ngày bạn chọn. Yêu cầu quản trị viên nhập lại ngày khác.\\
+        \textbf{[Kết thúc Rẽ nhánh 1]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+    \item Ngược lại, hệ thống hiển thị các suất chiếu có thể cập nhật và các thông tin cần chọn để cập nhật như: mã suất chiếu (idSuatChieu) trong DSSuatChieu, mã phim (idPhim) trong DSPhim, mã phòng chiếu (idPhongChieu) trong DSPhongChieuTheoRap, ngày giờ bắt đầu muốn đổi (ngayGioBatDau).\\
+        \textbf{[Loop 2]}
+    \item Quản trị viên chọn các thông tin cần để cập nhật, sau đó nhấn nút cập nhật.
+    \item Hệ thống gọi phương thức capNhatSuatChieu(idSuatChieu, idPhim, ngayGioBatDau, idPhong), rồi trả về kết quả cập nhật (ketQua).\\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.1]}}
+    \item Nếu [ketQua == true], hệ thống gửi thông báo cập nhật suất chiếu thành công và \textbf{[Dừng Loop 2]}.\\
+        \textbf{[Kết thúc Rẽ nhánh 2.1]} \\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.2]}}
+    \item Ngược lại, Gửi thông báo cập nhật không thành công do trùng giờ và phòng với suất chiếu khác. Yêu cầu quản trị viên nhập lại ngày khác.\\
+        \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 2.2][Kết thúc Rẽ nhánh 2]}}
+    \textbf{[Dừng Loop 1]}
+    \item Trở về giao diện quản lý lịch chiếu. \\
+    \textbf{[Kết thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} 
+\begin{itemize}
+    \item Thông tin suất chiếu được cập nhật thành công trong hệ thống.
+    \item Quản trị viên có thể kiểm tra lại suất chiếu ở trang quản lý lịch chiếu.
+\end{itemize}

@@ -1,0 +1,56 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Xoá suất chiếu"}
+
+Chức năng "Xoá suất chiếu" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.10} 
+sau:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=1\linewidth]{Images/chap-4/SDXoaSuatChieu.jpg}
+      \caption{Sơ đồ tuần tự "Xoá suất chiếu"}
+      \label{fig:4.10}
+\end{figure}
+
+Người thiết kế: Nguyễn Nhựt Linh
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Xoá suất chiếu" ở \myreftb{tab:2.2.15}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép Quản trị viên xóa suất chiếu.
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Quản trị viên đã đăng nhập vào hệ thống và tạo phiên làm việc.
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Quản trị viên sau khi đăng nhập và tạo phiên làm việc trên hệ thống thì chọn chức năng xóa suất chiếu trong mục quản lý suất chiếu.
+    \item Hệ thống gọi phương thức layIDRapTrongPhien(idQTV) để lấy id rạp (idRap).
+    \item Hệ thống gọi phương thức layDSSuatChieu(idRap) để lấy danh sách suất chiếu dựa trên id rạp (DSSuatChieu). Phương thức này gọi phương thức con layDSPhongChieu(idRap) để lấy danh sách phòng chiếu dựa trên id rạp để thực hiện xử lý.
+    \item Hệ thống hiển thị giao diện xóa suất chiếu.
+    \item Quản trị viên chọn suất chiếu cần xóa.
+    \item Hệ thống hiển thị thông báo lựa chọn xác nhận xóa suất chiếu.\\
+        \textbf{[Tùy chọn]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1]}}
+    \item Quản trị viên chọn hủy xác nhận. \\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 1]}} \\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2]}}
+    \item Quản trị viên chọn xác nhận.
+    \item Hệ thống gọi phương thức xoaSuatChieu() để thực hiện xóa suất chiếu.
+    \item Hệ thống cập nhật lại danh sách suất chiếu và danh sách phòng chiếu.
+    \item Trả về kết quả xóa suất chiếu.\\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1.1]}}
+    \item Nếu xóa thành công [ketQua == true], thì hệ thống hiển thị thông báo xóa suất chiếu thành công. \\
+        \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 1.1]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1.2]}}
+    \item Nếu xóa không thành công [ketQua == false], thì hệ thống hiển thị thông báo xóa suất chiếu không thành công.\\
+        \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 1.2] [Kết thúc Tùy chọn 2]}}
+    \item Quay về giao diện xóa suất chiếu. \\
+        \textbf{[Kết thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Suất chiếu được xóa thành công hoặc không thành công, và thông báo kết quả sẽ được hiển thị cho quản trị viên.

@@ -1,0 +1,56 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Tạo tài khoản cho khách hàng"}
+
+Chức năng "Tạo tài khoản cho khách hàng" là một trong các chức năng của actor "Nhân viên tại quầy".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.6}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.4} 
+sau:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{Images/chap-4/SDTaoTaiKhoanChoKhachHang.jpg}
+  \caption{Sơ đồ tuần tự "Tạo tài khoản cho khách hàng"}
+  \label{fig:4.4}
+\end{figure}
+
+Người thiết kế: Trần Hải Nhân
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả use case "Tạo tài khoản cho khách hàng" ở \myreftb{tab:2.2.7}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép nhân viên tại quầy tạo tài khoản cho khách hàng, với các thông tin do khách hàng cấp.
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Nhân viên tại quây đã đăng nhập thành công vào hệ thống.
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+  \item Nhân viên tại quầy đăng nhập vào hệ thống, sau đó chọn mục Tạo tài khoản khách hàng trong mục Quản lý khách hàng.
+  \item \replaced[id=thn]{Hệ thống sẽ chuyển hướng đến giao diện Tạo tài khoản cho khách hàng và hiển thị biểu mẫu gồm các thông tin cho tạo tài khoản như: họ tên, email, số điện thoại, ngày sinh, giới tính và nơi gửi mật khẩu (gồm: email hoặc số điện thoại). Các biến để lưu trữ tương ứng cho các trường này là: hoTen, email, sdt, ngaySinh, gioiTinh, noiGuiMatKhau.}{Hệ thống sẽ chuyển hướng đến giao diện Tạo tài khoản cho khách hàng và hiển thị biểu mẫu gồm các thông tin cho tạo tài khoản như: email, số điện thoại, họ tên, ngày sinh, giới tính và nơi gửi mật khẩu.}\\
+    \textbf{[Loop]}
+  \item \replaced[id=thn]{Nhân viên nhập và chọn đầy đủ các thông tin theo như thông tin của khách hàng, sau đó nhấn nút tạo tài khoản.}{Nhân viên nhập và chọn đầy đủ các thông tin theo như thông tin của khách hàng.}
+  \item \replaced[id=thn]{Hệ thống gọi phương thức kiemTraHopLe(hoTen, email, sdt) để kiểm tra tính hợp lệ của các thông tin như email, số điện thoại, mật khẩu, sau đó trả về kết quả kiểm tra.}{Hệ thống gọi phương thức kiemTraHopLe() để kiểm tra tính hợp lệ của các thông tin như email, số điện thoại, mật khẩu, sau đó trả về kết quả kiểm tra.}\\
+    \textbf{[Rẽ nhánh]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+  \item \replaced[id=thn]{Nếu thông tin nhập hợp lệ [ketQuaKTHL == true], hệ thống tiến hành gọi phương thức taoTKKH(hoTen, email, sdt, ngaySinh, gioiTinh, matKhauTamThoi) để tiến hành tạo tài khoản khách hàng.}{Nếu thông tin nhập hợp lệ [ketQuaKiemTraTTHopLe == true], hệ thống đồng thời tiến hành gọi phương thức guiMatKhauDen() để gửi mật khẩu đến nơi gửi mật khẩu đã chọn và trả về kết quả tạo tài khoản.}\\
+    \textbf{[Rẽ nhánh]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1.1]}}
+  \item \replaced[id=thn]{Nếu tạo tài khoản thành công [ketQuaTaoTK == true], hệ thống tiến hành gọi phương thức guiMatKhauDen(noiGuiMatKhau) để gửi mật khẩu tạm thời thông qua nơi gửi mật khẩu mà khách hàng đã yêu cầu, sau đó hệ thống sẽ gửi thông báo đã tạo tài khoản thành công.}{Nếu tạo tài khoản thành công [ketQuaTaoTK == true], hệ thống gửi thông báo đã tạo tài khoản thành công.\textbf{[Kết thúc Rẽ nhánh 1.1]}}\\
+    \textbf{[Kết thúc Rẽ nhánh 1.1]}\\  
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1.2]}} 
+  \item \replaced[id=thn]{Nếu tạo tài khoản không thành công [ketQuaTaoTK == false], thì hệ thống gửi thông báo tài khoản đã tồn tại.}{Ngược lại, nếu tạo tài khoản không thành công [ketQuaTaoTK == false] thì hệ thống gửi thông báo tài khoản đã tồn tại trong hệ thống. \textbf{[Kết thúc Rẽ nhánh 1.2]}} \\
+    \textbf{[Kết thúc Rẽ nhánh 1.2]} \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 1]}} \\
+    \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+  \item \replaced[id=thn]{Ngược lại, nếu thông tin nhập không hợp lệ [ketQuaKTHL == false] thì hệ thống gửi thông báo lỗi nhập liệu cụ thể cho nhân viên.}{Ngược lại, nếu thông tin nhập không hợp lệ [ketQuaKiemTraTTHopLe == false] thì hệ thống gửi thông báo lỗi nhập liệu cụ thể cho nhân viên.} \\
+    \textbf{[Kết thúc Rẽ nhánh 2]}\\
+    \textbf{[Tùy chọn]}\\
+    \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1]}}
+  \item \replaced[id=thn]{Nhân viên nhấn nút thoát thì \textbf{[Dừng Loop]} và trở về giao diện trang chủ.}{Nếu nhân viên nhấn nút Tiếp tục thì quay trở lại vòng lặp.}\\
+    \textbf{[Kết thúc Tùy chọn 1]}
+  \item \replaced[id=thn]{Nhân viên nhấn nút tiếp tục thì quay trở lại vòng lặp.}{Nếu nhân viên nhấn nút Thoát thì thoát khỏi vòng lặp và trở về giao diện trang chủ \textbf{[Kết thúc Tùy chọn 2]}.}\\
+    \textbf{[Kết Thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Tạo tài khoản cho khách hàng thành công

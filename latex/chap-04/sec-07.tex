@@ -1,0 +1,86 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Tạo lịch chiếu tự động"}
+
+Chức năng "Tạo lịch chiếu tự động" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.7.1} và \myref{fig:4.7.2}  
+sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-4/SDTaoLichChieu-a.jpg}
+    \caption{Sơ đồ tuần tự "Tạo lịch chiếu tự động"}
+    \label{fig:4.7.1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-4/SDTaoLichChieu-b.jpg}
+    \caption{Sơ đồ tuần tự "Tạo lịch chiếu tự động (tiếp theo)"}
+    \label{fig:4.7.2}
+\end{figure}
+
+Người thiết kế: Tôn Minh Lộc
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Tạo lịch chiếu tự động" ở \myreftb{tab:2.2.12}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép quản trị viên tạo lịch chiếu tự động
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Quản trị viên đăng nhập vào hệ thống
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Quản trị viên đăng nhập vào hệ thống, sau đó chọn mục Tạo lịch chiếu trong mục Quản lý lịch chiếu.
+    \item Hệ thống sẽ tiến hành gọi đồng thời các phương thức: layIDRapTrongPhien(idQTV) để lấy id rạp (idRap); layDSPhim() để lấy danh sách phim (DSPhim); layDSHinhThucChieu() để lấy danh sách hình thức chiếu (DSHinhThucChieu).
+    \item Hiển thị giao diện tạo lịch chiếu.
+    \item Quản trị viên chọn ngày cần cho tạo lịch chiếu (ngayChieu).
+    \item Khởi tạo biến cục bộ DSTTPhimCanTaoLich bằng rỗng.\\
+        \textbf{[Loop]}
+    \item Hiển thị các thông tin cần khi thêm 1 phim cho lịch chiếu.
+    \item Chọn và nhập các thông tin thêm 1 phim cho lịch chiếu: mã phim (idPhim), mã hình thức chiếu (idHinhThucChieu), số lượng suất chiếu (soLuongSuatChieu), độ ưu tiên (doUuTien) và chọn nút tiếp tục.
+    \item Thêm các thông tin của phim vừa chọn vào DSTTPhimCanTaoLich.\\
+        \added[id=thn]{\textbf{[Tùy chọn]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1]}}
+    \item Nếu chọn nút tạo lịch chiếu thì \textbf{[Dừng Loop]}.\\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 1]}}
+    \item Hệ thống gọi phương thức layDSSuatChieuCoTheTao(DSTTPhimCanTaoLich, ngayChieu, idRap), và trả về DSSuatChieuCoTheTao.\\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+    \item Nếu [danhSachCacSuatChieuCoTheTao == null], hệ thống trả về thông báo không có suất chiếu nào hợp lệ có thể tạo.
+    \item Quản trị viên nhấn nút OK.
+    \item Hệ thống chuyển hướng về giao diện tạo lịch chiếu.\\
+        \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 1]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+    \item Ngược lại, hệ thống hiển thị các suất chiếu có thể tạo.\\
+        \added[id=thn]{\textbf{[Tùy chọn]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2.1]}}
+    \item Nếu quản trị viên chọn không lưu lịch chiếu thì hệ thống chuyển hướng về trang quản lý lịch chiếu.\\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 2.1]}}
+    \item Nếu quản trị viên chọn nút lưu thì hệ thống gọi phương thức taoCacSuatChieu() và trả về kết quả lưu lịch chiếu (ketQua)\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2.2]}}\\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.2.1]}}
+    \item Nếu [ketQua == false] thì Hệ thống trả về thông báo lỗi không thể lưu lịch chiếu.
+    \item Hệ thống chuyển hướng về trang quản lí lịch chiếu.\\
+        \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 2.2.1]}} \\
+\added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2.2.2]}}
+    \item Nếu [ketQua == true] thì hệ thống trả về thông báo đã lưu các suất chiếu thành công. 
+    \item Quản trị viên chọn chức năng tuỳ chọn (opt).\\
+        \textbf{[Tuỳ chọn]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2.2.2.1]}}
+    \item Nếu [opt == "Chỉnh sửa suất chiếu"] thì hệ thống chuyển hướng sang trang chỉnh sửa suất chiếu.\\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 2.2.2.1]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2.2.2.2]}}
+    \item Nếu [opt == "In lịch chiếu"] thì hệ thống chuyển hướng sang trang in lịch chiếu.\\ 
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 2.2.2.2]}}\\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 2.2.2.3]}}
+    \item Nếu [opt == "Trở về trang quản lý lịch chiếu] thì hệ thống chuyển hướng về trang quản lí lịch chiếu. \\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 2.2.2.1]}}\\
+        \added[id=thn]{\textbf{[Kết thúc Rẽ nhánh 2.2.2] [Kết thúc Tùy chọn 2.2] [Kết thúc Rẽ nhánh 2]}}\\
+        \added[id=thn]{\textbf{[Kết thúc]}}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Tạo lịch chiếu tự động thành công.

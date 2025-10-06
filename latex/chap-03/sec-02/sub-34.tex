@@ -1,0 +1,76 @@
+\phantomsection
+\subsubsection{Lớp SuatChieu}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp SuatChieu}\mbox{}
+
+Các thuộc tính của lớp SuatChieu được mô tả như ở \myreftb{tab:class34-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp SuatChieu},
+    label = {tab:class34-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    idSuatChieu      & public        & String       & null              & 20          &     &     & Id suất chiếu  \\
+    ngayGioBatDau    & public        & Date       & Date()              &          &     &     & Ngày giờ bắt đầu suất chiếu \\
+    ngayGioKetThuc    & public        & Date       & Date()             &          &   ngayGio- BatDau  &     & Ngày giờ kết thúc suất chiếu \\
+    ngayTaoSuatChieu    & public        & Date       & Date()              &          &     &     & Ngày tạo suất chiếu \\
+
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp SuatChieu}\mbox{}
+
+Các phương thức của lớp SuatChieu được mô tả như ở \myreftb{tab:class34-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp SuatChieu},
+    label = {tab:class34-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                       & Kiểu truy cập   & Danh sách các tham số                 & Kiểu dữ liệu tham số  & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức  & Diễn giải                                                                                              \\
+    \SetCell[r=4]{} layDSSuat- Chieu()       & \SetCell[r=4]{} public & \SetCell[c=4]{} Có 3 tham số          &                       &                   &            & \SetCell[r=4]{} List<Suat- Chieu> & \SetCell[r=4]{} Lấy danh sách suất chiếu của rạp và phim trong ngày. \\
+                                       &                        & idRap                                 & String                   & null              & 20          &                             &                                                                                                      \\
+                                       &                        & ngay                                  & Date                  & null              &            &                             &                                                                                                      \\
+                                       &                        & idPhim                                & String                   & null              & 20          &                             &                                                                                                      \\
+    \SetCell[r=6]{} capNhat- SuatChieu()     & \SetCell[r=6]{} public & \SetCell[c=4]{} Có 5 tham số          &                       &                   &            & \SetCell[r=6]{} boolean     & \SetCell[r=6]{} Cập nhật thông tin suất chiếu. Trả về true nếu thành công, false nếu thất bại. \\ 
+                                       &                        & idSuatChieu                           & String                   & null              & 20          &                             &                                                                                                      \\
+                                       &                        & idPhim                                & String                   & null              & 20          &                             &                                                                                                      \\
+                                       &                        & ngay                                  & Date                  & null              &            &                             &                                                                                                      \\
+                                       &                        & gioBatDau                             & Date                  & null              &            &                             &                                                                                                      \\
+                                       &                        & idPhong                               & String                   & null              & 20          &                             &                                                                                                      \\
+
+                                       \SetCell[r=4]{} layDSSuat- ChieuCoTheTao() & \SetCell[r=4]{} public & \SetCell[c=4]{} Có 3 tham số          &                       &                   &            & \SetCell[r=4]{} List<Suat -Chieu> & \SetCell[r=4]{} Lấy danh sách suất chiếu có thể tạo cho phim vào ngày và rạp đã chỉ định. \\
+                                       &                        & DSTTPhim- CanTaoLich                    & List<- Phim>            & null              &            &                             &                                                                                                      \\
+                                       &                        & ngayChieu                             & Date                  & null              &            &                             &                                                                                                      \\
+                                       &                        & idRap                                 & String                   & null              & 20          &                             &                                                                                                      \\
+  \pagebreak  \SetCell[r=2]{} taoCacSuat- Chieu()      & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số          &                       &                   &            & \SetCell[r=2]{} void       & \SetCell[r=2]{} Tạo các suất chiếu từ danh sách đã chỉ định. \\
+                                       &                        & danhSachCacSuat- ChieuCoTheTao          & List<- SuatChieu>       & null              &            &                             &                                                                                                      \\
+    \SetCell[r=5]{} layDSPhongChieu- KhongCoSuatChieu() & \SetCell[r=5]{} public & \SetCell[c=4]{} Có 4 tham số          &                       &                   &            & \SetCell[r=5]{} List<- PhongChieu> & \SetCell[r=5]{} Lấy danh sách phòng chiếu không có suất chiếu vào giờ đã chỉ định. \\
+                                       &                        & DSPhongChieu                           & List<- PhongChieu>           & null              &            &                             &                                                                                                      \\
+                                       &                        & soLuongKhach                          & int                   & null              &           &                             &                                                                                                      \\
+                                       &                        & ngayGioBatDau                         & Date                  & null              &            &                             &                                                                                                      \\
+                                       &                        & ngayGioKetThuc                        & Date                  & null              &            &                             &                                                                                                      \\
+     xoaSuatChieu()        &  public & \SetCell[c=4]{} Không có tham số       &                       &                   &            &  boolean     &  Xóa một suất chiếu. Trả về true nếu thành công, false nếu thất bại. \\
+  \pagebreak  \SetCell[r=6]{} themSuatChieu()       & \SetCell[r=6]{} public & \SetCell[c=4]{} Có 5 tham số          &                       &                   &            & \SetCell[r=6]{} boolean     & \SetCell[r=6]{} Thêm mới một suất chiếu. Trả về true nếu thành công, false nếu thất bại. \\
+                                       &                        & idPhim                                & String                   & null              & 20          &                             &                                                                                                      \\
+                                       &                        & idHinhThucChieu                       & String                   & null              & 20          &                             &                                                                                                      \\
+                                       &                        & idPhongChieu                          & String                   & null              & 20          &                             &                                                                                                      \\
+                                       &                        & ngayGioBatDau                         & Date                  & null              &            &                             &                                                                                                      \\
+                                       &                        & buoi                                  & String                & null              & 10         &                             &                                                                                                      \\
+   layIDPhong- Chieu()     &  public & \SetCell[c=4]{} Không có tham số       &                       &                   &            &  String         &  Lấy ID của phòng chiếu. \\
+    \SetCell[r=3]{} layDSSCConCho- TheoRap()       & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số          &                       &                   &            & \SetCell[r=3]{} List<Suat- Chieu> & \SetCell[r=3]{} Lấy danh sách suất chiếu có còn chỗ trống trong ngày và rạp chỉ định. \\
+                                       &                        & idRap                                 & String                   & null              & 20          &                             &                                                                                                      \\
+                                       &                        & ngayGioHienTai                        & Date                  & null              &            &                             &                                                                                                      \\
+                                       tinhNgayGio- KetThuc()        &  public & \SetCell[c=4]{} Không có tham số       &                       &                   &            &  boolean     &  Tính ngày giờ kết thúc cho suất chiếu theo ngày giờ bắt đầu suất chiếu. \\
+
+                                      \end{longtblr}
+\end{adjustwidth}
+

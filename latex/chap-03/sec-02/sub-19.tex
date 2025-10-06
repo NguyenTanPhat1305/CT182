@@ -1,0 +1,67 @@
+\phantomsection
+\subsubsection{Lớp KhachHang}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp KhachHang}\mbox{}
+
+Các thuộc tính của lớp KhachHang được mô tả như ở \myreftb{tab:class19-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp KhachHang},
+    label = {tab:class19-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    diemThuong    & public        & double       & 0             &          &  0   &     & Điểm thưởng của khách hàng  \\
+    soLanHoan- VeConLai & public     & int      & 0              &           &   0  &     & Số lần hoàn vé còn lại  \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp KhachHang}\mbox{}
+
+Các phương thức của lớp KhachHang được mô tả như ở \myreftb{tab:class19-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp KhachHang},
+    label = {tab:class19-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                 & Kiểu truy cập          & Danh sách các tham số                 & Kiểu dữ liệu tham số  & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                   \\
+    \SetCell[r=3]{} datLaiSoLan- HoanVe()    & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số          &                       &                   &            & \SetCell[r=3]{} boolean   & \SetCell[r=3]{} Đặt lại số lần hoàn vé của khách hàng theo danh sách id khách hàng và số lượt hoàn vé. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & DSIDKH                                & List<- String>                & null              &         &                             &                                                                                   \\
+                                    &                        & soLuotHoan                                & int                & null              &         &                             &                                                                                   \\
+    \SetCell[r=2]{} laySoLan- HoanVe()  & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số          &                       &                   &            & \SetCell[r=2]{} int         & \SetCell[r=2]{} Lấy số lần hoàn vé của khách hàng dựa trên ID khách hàng. \\
+                                    &                        & idKH                                 & String                   & null              & 20          &                             &                                                                                   \\
+    \SetCell[r=2]{} hoanTien()        & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số          &                       &                   &            & \SetCell[r=2]{} boolean     & \SetCell[r=2]{} Thực hiện hoàn tiền cho khách hàng dựa trên thông tin hóa đơn. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & hoaDonDatVe                       &     Hoa- Don- Dat- Ve            & null              &         &                             &                                                                                   \\
+    
+                                                         \SetCell[r=7]{} taoTKKH()         & \SetCell[r=7]{} public & \SetCell[c=4]{} Có 6 tham số          &                       &                   &            & \SetCell[r=7]{} boolean     & \SetCell[r=7]{} Tạo tài khoản khách hàng mới. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & hoTen                                & String                & null              & 50         &                             &                                                                                   \\
+                                    &                        & email                                & String                & null              & 50         &                             &                                                                                   \\
+                                    &                        & sdt                                  & String                & null              & 10         &                             &                                                                                   \\
+                                    &                        & ngaySinh                             & Date                  & null              &            &                             &                                                                                   \\
+                                    &                        & gioiTinhNam                             & boolean                & null              &          &                             &                                                                                   \\
+                                    &                        & matKhauTamThoi                       & String                & null              & 50         &                             &                                                                                   \\
+    \pagebreak
+    \SetCell[r=2]{} tichLuyDiem()     & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số          &                       &                   &            & \SetCell[r=2]{} boolean     & \SetCell[r=2]{} Tích lũy điểm thưởng cho khách hàng. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & diemThuong                           &   int              & 0              &         &                             &                                                                                   \\
+    \SetCell[r=2]{} guiMat- KhauDen()   & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số          &                       &                   &            & \SetCell[r=2]{} boolean     & \SetCell[r=2]{} Gửi mật khẩu đến khách hàng qua phương thức được chỉ định. \\
+                                    &                        & noiGuiMatKhau                        & String                & null              & 50         &                             &                                                                                   \\
+    \SetCell[r=2]{} suDung- DiemThuong() & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số          &                       &                   &            & \SetCell[r=2]{} boolean     & \SetCell[r=2]{} Sử dụng điểm thưởng để thanh toán. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & diemThuong- ApDung                           & int                & 0              &         &                             &                                                                                   \\
+    \SetCell[r=2]{} layKhachHang()    & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số          &                       &                   &            & \SetCell[r=2]{} KhachHang   & \SetCell[r=2]{} Lấy thông tin khách hàng qua số điện thoại. \\
+                                    &                        & sdtKH                                & String                & null              & 10         &                             &                                                                                   \\
+    
+    \pagebreak                                \SetCell[r=4]{} thanhToan- TrucTuyen() & \SetCell[r=4]{} public & \SetCell[c=4]{} Có 3 tham số         &                       &                   &            & \SetCell[r=4]{} boolean     & \SetCell[r=4]{} Thực hiện thanh toán trực tuyến. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & tongTien                             & double                & 0.0              &            &                             &                                                                                   \\
+                                    &                        & soTaiKhoan                           & String                & null              & 20         &                             &                                                                                   \\
+                                    &                        & nganHang                             & String                & null              & 50         &                             &                                                                                   \\
+  \end{longtblr}
+\end{adjustwidth}
+

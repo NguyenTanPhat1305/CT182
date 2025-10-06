@@ -1,0 +1,68 @@
+\phantomsection
+\subsubsection{Use case "Cập nhật suất chiếu"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Cập nhật suất chiếu},
+  label = {tab:2.2.14}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Cập nhật suất chiếu}\\\hline
+Tóm tắt              & Cho phép quản trị viên cập nhật suất chiếu.\\\hline
+Actor                & Quản trị viên\\\hline
+Phiên bản            & 1.0\\\hline
+Chịu trách nghiệm    & Ngô Thị Thu Thảo\\\hline
+Ngày tạo             & 24/10/2024\\\hline
+Ngày cập nhật        & 12/11/2024\\\hline
+Điều kiện tiên quyết & Quản trị viên đã đăng nhập được vào hệ thống. \\
+& Quản trị viên đã tạo phiên làm việc.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Quản trị viên chọn cập nhật suất chiếu.
+    \item Hệ thống hiện lên giao diện cập nhật suất chiếu.
+    \item Quản trị viên chọn ngày muốn cập nhật.
+    \item Hệ thống lấy các suất chiếu theo idRap trong phiên làm việc của quản trị viên và ngày đã chọn.
+    \item Hệ thống hiển thị các suất chiếu có thể cập nhật.\\
+    \textbf{Nếu không có suất chiếu nào để cập nhật thì nhảy đến \textcolor{red}{A1}.}
+    \item Hệ thống hiện lên giao diện thông tin cần chọn để cập nhật suất chiếu:
+          \begin{itemize}[label=--, left=1.5em, itemsep=0pt]
+            \item Chọn mã suất chiếu cần cập nhật.
+            \item Chọn mã phim muốn đổi.
+            \item Chọn mã phòng chiếu muốn đổi.
+            \item Chọn thời gian muốn đổi.
+          \end{itemize}
+    \item Sau khi chọn các thông tin mới xong, quản trị viên chọn cập nhật để lưu lại thông tin vừa được cập nhật.
+    \item Hệ thống kiểm tra tính hợp lệ của thông tin mới được cập nhật.\\
+    \textbf{Nếu thông tin mới không hợp lệ (do trùng giờ, phòng với suất chiếu khác hoặc hoá đơn thuê phòng khác) thì nhảy đến \textcolor{red}{A2}.}
+    \item Hệ thống hiện lên thông báo cập nhật suất chiếu thành công.
+    \item Hệ thống trở về giao diện quản lý lịch chiếu.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-5pt, start=1]
+    \item Không có suất chiếu nào để cập nhật.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{5}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 5 của kịch bản thường.
+            \item Gửi thông báo không có suất chiếu tại rạp cho ngày bạn chọn vui lòng nhập lại.
+            \item[] \hspace{-25px} Trở về bước 3 của kịch bản thường.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Thông tin mới không hợp lệ (do trùng giờ, phòng với suất chiếu khác hoặc hoá đơn thuê phòng khác).\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{9}
+            \item[] \hspace{-25px} Chuỗi A2 bắt đầu ở bước 9 của kịch bản thường.
+            \item Gửi thông báo cập nhật không thành công do trùng giờ và phòng với suất chiếu hoặc lịch chiếu khác. Yêu cầu quản trị viên nhập lại các thông tin.
+            \item[] \hspace{-25px} Trở về bước 7 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\\\hline
+Kết quả              & Quản trị viên cập nhật suất chiếu thành công. \\\hline
+\end{longtblr}

@@ -1,0 +1,50 @@
+\phantomsection
+\subsubsection{Lớp NguoiDung}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp NguoiDung}\mbox{}
+
+Các thuộc tính của lớp NguoiDung được mô tả như ở \myreftb{tab:class25-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp NguoiDung},
+    label = {tab:class25-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    idNguoiDung    & public        & String       & null              & 20         &     &     & Mã người dùng  \\
+    tenDangNhap    & public        & String       & null              & 50         &     &     & Tên đăng nhập  \\
+    matKhau        & public        & String       & null              & 50         &     &     & Mật khẩu  \\
+    email          & public        & String       & null              & 100        &     &     & Email người dùng  \\
+    hoTen          & public        & String       & null              & 100        &     &     & Họ tên người dùng  \\
+    gioiTinhNam    & public        & boolean       & true              &          &     &     & Giới tính  \\
+    diaChi         & public        & String       & null              & 200        &     &     & Địa chỉ người dùng  \\
+    soDienThoai    & public        & String       & null              & 15         &     &     & Số điện thoại  \\
+    ngaySinh       & public        & Date         & null              &          &     &     & Ngày sinh người dùng  \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp NguoiDung}\mbox{}
+
+Các phương thức của lớp NguoiDung được mô tả như ở \myreftb{tab:class25-2}
+
+\newpage
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp NguoiDung},
+    label = {tab:class25-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức       & Kiểu truy cập & Danh sách các tham số & Kiểu dữ liệu tham số & Giá trị mặc định & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                     \\
+    \SetCell[r=4]{}kiemTraHopLe()        &\SetCell[r=4]{} public        &\SetCell[c=4]{} 3 tham số             & hoTen, email, sdt     & null               & -          & \SetCell[r=4]{}boolean                   & \SetCell[r=4]{}Kiểm tra tính hợp lệ của thông tin đầu vào: họ tên, email và số điện thoại. Trả về true nếu hợp lệ, false nếu không hợp lệ. \\
+      &                &        hoTen               & String                & null               & 50         &                            &                                                                                               \\
+      &                &           email            & String                & null               & 100        &                            &                                                                                               \\
+        &                &            sdt           & String                & null               & 10         &                            &                                                                                               \\
+  \end{longtblr}
+\end{adjustwidth}
+

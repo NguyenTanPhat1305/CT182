@@ -1,0 +1,63 @@
+\phantomsection
+\subsubsection{Lớp Ve}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp Ve}\mbox{}
+
+Các thuộc tính của lớp Ve được mô tả như ở \myreftb{tab:class37-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp Ve},
+    label = {tab:class37-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    idVe      & public        & String       & null              & 20          &     &     & Id vé  \\
+    daHoantien    & public        & boolean       & false              &          &     &     & Vé có hoàn tiền hay không \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp Ve}\mbox{}
+
+Các phương thức của lớp Ve được mô tả như ở \myreftb{tab:class37-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp Ve},
+    label = {tab:class37-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                  & Kiểu truy cập          & Danh sách các tham số            & Kiểu dữ liệu tham số  & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                   \\
+    \SetCell[r=2]{} layDSVe- CoTheHoan() & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số     &                       &                   &            & \SetCell[r=2]{} List<Ve>        & \SetCell[r=2]{} Lấy danh sách vé có thể hoàn dựa trên ID khách hàng. \\ 
+                                    &                        & idKH                              & String                   & null              & 20          &                             &                                                                                   \\
+    \SetCell[r=2]{} hoanVe()         & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số     &                       &                   &            & \SetCell[r=2]{} boolean     & \SetCell[r=2]{} Thực hiện hoàn vé dựa trên ID vé. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & idVe                              & String                   & null              & 20          &                             &                                                                                   \\
+   \pagebreak \SetCell[r=3]{} layKetQua- ThongKeTheoNgay() & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số &                       &                   &            & \SetCell[r=3]{} List        & \SetCell[r=3]{} Lấy kết quả thống kê theo ngày cho một phim tại một rạp cụ thể. \\
+                                    &                        & idPhim                            & String                   & null              & 20          &                             &                                                                                   \\
+                                    &                        & idRap                             & String                   & null              & 20          &                             &                                                                                   \\
+    \SetCell[r=3]{} layKetQua- ThongKe- TheoThang() & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số &                       &                   &            & \SetCell[r=3]{} List        & \SetCell[r=3]{} Lấy kết quả thống kê theo tháng cho một phim tại một rạp cụ thể. \\
+                                    &                        & idPhim                            & String                   & null              & 20          &                             &                                                                                   \\
+                                    &                        & idRap                             & String                   & null              & 20          &                             &                                                                                   \\
+     \SetCell[r=3]{} layKetQua- ThongKe- TheoNam() & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số &                       &                   &            & \SetCell[r=3]{} List        & \SetCell[r=3]{} Lấy kết quả thống kê theo năm cho một phim tại một rạp cụ thể. \\
+                                    &                        & idPhim                            & String                   & null              & 20          &                             &                                                                                   \\
+                                    &                        & idRap                             & String                   & null              & 20          &                             &                                                                                   \\
+    \SetCell[r=2]{} layDSVe()         & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số     &                       &                   &            & \SetCell[r=2]{} List<Ve>        & \SetCell[r=2]{} Lấy danh sách vé theo ID suất chiếu. \\
+                                    &                        & idSuatChieu                       & String                   & null              & 20          &                             &                                                                                   \\
+    
+    \pagebreak                                \SetCell[r=2]{} xoaDSVe()         & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số     &                       &                   &            & \SetCell[r=2]{} boolean     & \SetCell[r=2]{} Xóa danh sách vé đã chỉ định. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & idPhieuDatVe                              & String                 & null              &            &                             &                                                                                   \\
+    \SetCell[r=3]{} taoDSVe()         & \SetCell[r=3]{} public & \SetCell[c=4]{} Có 2 tham số     &                       &                   &            & \SetCell[r=3]{} boolean     & \SetCell[r=3]{} Tạo danh sách vé mới dựa trên danh sách ID ghế và ID suất chiếu. Trả về true nếu thành công, false nếu thất bại. \\
+                                    &                        & DSIDGhe                           & List<- String>                & null              &            &                             &                                                                                   \\
+                                    &                        & idSuatChieu                       & String                   & null              & 20          &                             &                                                                                   \\
+  
+    \SetCell[r=2]{} thietLapLyDo- HoanVe()         & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số     &                       &                   &            & \SetCell[r=2]{} boolean        & \SetCell[r=2]{} Thiết lập lí do hoàn vé. \\
+                                    &                        & idLyDoHoanVe                      & String                   & null              & 20          &                             &                          \\
+                                    tinhGiaVe()        & public        & \SetCell[c=4]{}Không có tham số              &                       &                   &            & float                       & Tính giá vé. \\
+
+    \end{longtblr}
+\end{adjustwidth}

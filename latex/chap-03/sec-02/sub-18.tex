@@ -1,0 +1,40 @@
+\phantomsection
+\subsubsection{Lớp Huyen}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp Huyen}\mbox{}
+
+Các thuộc tính của lớp Huyen được mô tả như ở \myreftb{tab:class18-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp Huyen},
+    label = {tab:class18-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    idHuyen      & public        & String       & null              & 20         &     &     & Mã huyện  \\
+    tenHuyen     & public        & String       & null              & 50         &     &     & Tên huyện  \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp Huyen}\mbox{}
+
+Các phương thức của lớp Huyen được mô tả như ở \myreftb{tab:class18-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp Huyen},
+    label = {tab:class18-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức   & Kiểu truy cập & Danh sách các tham số & Kiểu dữ liệu tham số & Giá trị mặc định & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                      \\
+    \SetCell[r=2]{} layDSHuyen() & \SetCell[r=2]{} public & \SetCell[c=4]{} Có 1 tham số &                       &                   &            & \SetCell[r=2]{} List<- Huyen>        & \SetCell[r=2]{} Trả về danh sách các huyện thuộc một tỉnh cụ thể, dựa trên ID của tỉnh. \\
+                       &               & idTinh                & String                   & null              & 20          &                             &                                                                                      \\
+  \end{longtblr}
+\end{adjustwidth}
+

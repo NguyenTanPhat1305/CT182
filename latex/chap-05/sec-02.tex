@@ -1,0 +1,28 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Hoàn vé trực tuyến"}
+
+Chức năng "Hoàn vé trực tuyến" là một trong các chức năng của actor "Khách hàng".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.3}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.2} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADHoanVeOnline.jpg}
+    \caption{Sơ đồ hoạt động "Hoàn vé trực tuyến"}
+    \label{fig:5.2}
+\end{figure}
+
+
+Người thiết kế: Ngô Thị Thu Thảo
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Hoàn vé trực tuyến" ở \myreftb{tab:2.2.5}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Khách hàng chọn chức năng hoàn vé. Hệ thống kiểm tra số lần hoàn vé còn lại của tài khoản khách hàng. Nếu số lần hoàn vé đã hết, hệ thống thông báo và quay lại trang chủ. Nếu còn số lần hoàn vé, hệ thống tiếp tục xử lý và hiển thị danh sách vé có thể hoàn. \par
+\indent Hệ thống hiển thị giao diện vé có thể hoàn, khách hàng chọn vé muốn hoàn và yêu cầu hoàn vé. Hệ thống hiển thị giao diện xác nhận hoàn vé. Nếu khách hàng hủy yêu cầu, hệ thống quay lại giao diện yêu cầu hoàn vé. Nếu khách hàng xác nhận hoàn vé, hệ thống cập nhật trạng thái vé và xóa vé khỏi phiếu đặt vé. \par
+\indent Sau khi xác nhận, hệ thống thông báo hoàn vé thành công và kết thúc quy trình. \par
+
+\noindent
+\textbf{Kết quả:} Tạo tài khoản cho khách hàng thành công.

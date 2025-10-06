@@ -1,0 +1,34 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Đặt vé trực tuyến"}
+\setcounter{figure}{0}
+
+Chức năng "Đặt vé trực tuyến" là một trong các chức năng của actor "Khách hàng".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.3}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.1}  sau:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=1\linewidth]{Images/chap-5/ADDatVeTrucTuyen.jpg}
+      \caption{Sơ đồ hoạt động "Đặt vé trực tuyến"}
+      \label{fig:5.1}
+\end{figure}
+
+
+
+Người thiết kế: Thái Phú An
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Đặt vé trực tuyến" ở \myreftb{tab:2.2.4}
+
+\noindent 
+\textbf{Mô tả:}\\
+\indent Khách hàng sau khi đăng nhập vào hệ thống sẽ chọn chức năng "Đặt vé trực tuyến" tại giao diện trang chủ. Hệ thống sẽ gọi phương thức lấy danh sách các phim đang chiếu từ CSDL và hiển thị lên giao diện cho khách hàng lựa chọn. \par
+\indent Khi khách hàng chọn một phim cụ thể, hệ thống sẽ tiến hành xác thực độ tuổi của khách hàng thông qua phương thức xacNhanDoTuoi() với thông tin phim và ID của khách hàng. Nếu khách hàng không đủ độ tuổi để xem phim, hệ thống sẽ hiển thị thông báo lỗi tương ứng và không cho phép đặt vé. \par 
+\indent Trong trường hợp khách hàng đủ độ tuổi, hệ thống sẽ hiển thị danh sách các ngày có suất chiếu của phim đã chọn. Khách hàng sẽ chọn ngày cụ thể và rạp, hệ thống sẽ gọi phương thức lấy danh sách suất chiếu từ CSDL và hiển thị lên giao diện cho khách hàng lựa chọn. \par 
+\indent Nếu không có suất chiếu vào ngày đã chọn, hệ thống sẽ hiển thị thông báo lỗi và cho phép khách hàng chọn ngày khác. Ngược lại, nếu có suất chiếu, khách hàng sẽ chọn suất chiếu muốn xem và hệ thống sẽ gọi phương thức lấy bản đồ chỗ ngồi của phòng chiếu từ CSDL và hiển thị lên giao diện cho khách hàng lựa chọn chỗ ngồi. \par 
+\indent Sau khi khách hàng chọn danh sách các ghế muốn đặt, hệ thống sẽ gọi phương thức tạo phiếu đặt vé và hiển thị thông tin phiếu đặt vé lên giao diện. Khách hàng có thể chọn đồ ăn vặt và nước uống, hệ thống sẽ gọi phương thức lấy danh sách đồ ăn vặt từ CSDL và hiển thị lên giao diện cho khách hàng lựa chọn. \par 
+\indent Khách hàng có thể áp dụng chương trình khuyến mãi nếu có, hệ thống sẽ gọi phương thức áp dụng chương trình khuyến mãi và hiển thị thông tin khuyến mãi lên giao diện. Khách hàng cũng có thể áp dụng điểm thưởng nếu có, hệ thống sẽ gọi phương thức áp dụng điểm thưởng và hiển thị thông tin điểm thưởng lên giao diện. \par 
+\indent Sau khi khách hàng hoàn tất các thao tác, hệ thống sẽ tiến hành tính tổng tiền và hiển thị thông tin thanh toán lên giao diện. Khách hàng sẽ chọn phương thức thanh toán và hệ thống sẽ gọi phương thức thanh toán trực tuyến. Nếu thanh toán thành công, hệ thống sẽ gọi phương thức tạo hóa đơn và hiển thị thông báo thanh toán thành công. Ngược lại, nếu thanh toán thất bại, hệ thống sẽ hiển thị thông báo lỗi. \par
+
+\noindent 
+\textbf{Kết quả:} Khách hàng có thể đặt vé và thanh toán trực tuyến. Thông tin đặt vé và thanh toán được lưu trữ vào CSDL. Trong trường hợp có lỗi, hệ thống hiển thị thông báo phù hợp và ghi nhận log.

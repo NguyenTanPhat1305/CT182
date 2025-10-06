@@ -1,0 +1,100 @@
+\phantomsection
+\subsubsection{Use case "Thống kê doanh thu"}
+
+\begin{longtblr}[
+    caption = {Đặc tả use case Thống kê doanh thu},
+    label = {tab:2.2.17}
+  ]{|p{.3\linewidth}|p{.7\linewidth}|}
+    \hline
+    \textbf{Tên use case} & \textbf{Thống kê doanh thu}\\\hline
+    Tóm tắt              & Chức năng "Thống kê doanh thu" cho phép quản trị viên xem các báo cáo thống kê về doanh thu của rạp chiếu phim dựa trên hai tiêu chí: theo phim hoặc theo rạp. Quản trị viên có thể nhập các thông tin liên quan để hệ thống truy xuất dữ liệu, tạo báo cáo, và có tùy chọn tiếp tục thống kê khác hoặc in kết quả. Hệ thống sẽ xử lý các lỗi tiềm ẩn như không tìm thấy dữ liệu hoặc lỗi truy cập cơ sở dữ liệu, và sẽ hướng dẫn quản trị viên các bước xử lý.\\\hline
+    Actor                & Quản trị viên\\\hline
+    Phiên bản            & 1.5\\\hline
+    Chịu trách nghiệm    & Tôn Minh Lộc\\\hline
+    Ngày tạo             & 11/09/2024\\\hline
+    Ngày chỉnh sửa       & 11/11/2024\\\hline
+    Điều kiện tiên quyết & Quản trị viên đã đăng nhập thành công vào hệ thống.
+    \\\hline
+    Kịch bản thường      &
+    \begin{minipage}{\linewidth}
+      \begin{enumerate}[itemsep=-2pt]
+        \item Quản trị viên chọn chức năng "Thống kê doanh thu".
+        \item Hệ thống chuyển hướng sang trang danh mục các thống kê.
+        \item Quản trị viên chọn thống kê theo một trong hai phương thức:\\
+          \textbf{Nếu Quản trị viên chọn thống kê doanh thu theo phim thì nhảy đến \textcolor{red}{A1}.}\\
+          \textbf{Nếu Quản trị viên chọn thống kê doanh thu theo rạp thì nhảy đến \textcolor{red}{A2}.}
+        \item Sau khi chọn phương thức thống kê, hệ thống hiển thị hình thức thống kê cho quản trị viên chọn một trong ba hình thức:
+          \begin{itemize}[label=--, left=1.5em, itemsep=0pt]
+            \item Thống kê theo ngày.
+            \item Thống kê theo tháng.
+            \item Thống kê theo năm.
+          \end{itemize}
+        \item Quản trị viên chọn thống kê hình thức thống kê.
+        \item Hệ thống hiển thị kết quả thống kê.\\
+          \textbf{Nếu kết quả thống kê không có dữ liệu thì nhảy đến \textcolor{red}{E1}.}
+        \item Quản trị viên chọn về trang chủ.\\
+          \textbf{Nếu Quản trị viên chọn in kết quả thống kê thì nhảy đến \textcolor{red}{A3}.}
+        \item Chuyển hướng trở về trang chủ.
+      \end{enumerate}
+    \end{minipage}
+    \\\hline
+    Kịch bản thay thế    &
+    \begin{minipage}{\linewidth}
+      \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-5pt, start=1]
+        \item Quản trị viên chọn thống kê doanh thu theo phim. \\
+              \vspace{-1.5em}
+              \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                \setcounter{enumii}{3}
+                \item[]
+                      \hspace{-25px} Chuỗi A1 bắt đầu ở bước 3 của kịch bản thường.
+                \item Hệ thống hiển thị giao diện cho phép Quản trị viên chọn mã phim.
+                \item Quản trị chọn mã phim.
+                \item[]
+                \hspace{-25px} Trở về bước 4 của kịch bản thường.
+              \end{enumerate}
+        \vspace{0.5cm}
+        \item Quản trị viên chọn thống kê doanh thu theo rạp. \\
+              \vspace{-1.5em}
+              \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                \setcounter{enumii}{3}
+                \item[]
+                      \hspace{-25px} Chuỗi A2 bắt đầu ở bước 3 của kịch bản thường.
+                \item Hệ thống hiển thị giao diện cho phép Quản trị viên chọn mã rạp.
+                \item Quản trị chọn mã rạp.
+                \item[]
+                \hspace{-25px} Trở về bước 4 của kịch bản thường.
+              \end{enumerate}
+        \vspace{0.5cm}
+        \item Quản trị viên chọn in kết quả thống kê. \\
+              \vspace{-1.5em}
+              \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                \setcounter{enumii}{7}
+                \item[]
+                      \hspace{-25px} Chuỗi A3 bắt đầu ở bước 7 của kịch bản thường.
+                \item Chuyển hướng sang trang in kết quả thống kê.
+                \item[]
+                \hspace{-25px} Use case kết thúc.
+              \end{enumerate}
+      \end{enumerate}
+    \end{minipage}
+    \\\hline
+    Kịch bản lỗi         &
+    \begin{minipage}{\linewidth}
+      \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-5pt]
+        \item Kết quả thống kê không có dữ liệu. \\
+              \vspace{-1.5em}
+              \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                \setcounter{enumii}{6}
+                \item[]
+                      \hspace{-25px} Chuỗi E1 bắt đầu ở bước 6 của kịch bản thường.
+                \item Hệ thống thông báo lỗi không có dữ liệu để thống kê.
+                \item Hệ thống chuyển hướng về trang chủ. 
+                \item []
+                \hspace{-25px} Use case kết thúc thất bại.
+              \end{enumerate}
+      \end{enumerate}
+    \end{minipage}
+    \\\hline
+    Kết quả              & Thao tác thống kê kinh doanh được thực hiện thành công. \\\hline
+  \end{longtblr}
+  

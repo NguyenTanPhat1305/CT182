@@ -1,0 +1,28 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Thuê phòng chiếu"}
+
+Chức năng "Thuê phòng chiếu" là một trong các chức năng của actor "Khách hàng".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.3}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.3} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADThuePhongChieu.jpg}
+    \caption{Sơ đồ hoạt động "Thuê phòng chiếu"}
+    \label{fig:5.3}
+\end{figure}
+
+
+Người thiết kế: Nguyễn Nhựt Linh
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Thuê phòng chiếu" ở \myreftb{tab:2.2.6}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Khách hàng chọn chức năng "Thuê phòng chiếu" trên giao diện hệ thống và nhập các thông tin cần thiết như: thời gian muốn thuê, loại dịch vụ kèm, số lượng người tham gia. Hệ thống kiểm tra danh sách phòng chiếu có sẵn trong thời gian được yêu cầu. \par
+\indent Nếu không tìm thấy phòng phù hợp, hệ thống thông báo "Không tìm thấy phòng phù hợp" và quay lại bước nhập thông tin. Nếu tìm được phòng phù hợp, hệ thống tính tiền và hiển thị thông tin tổng hợp cùng với số tiền đặt cọc cần thanh toán. Khách hàng chọn thanh toán, hệ thống hiển thị giao diện thanh toán. Khách hàng chọn ngân hàng và nhập số tài khoản để thanh toán. \par
+\indent Nếu thanh toán thất bại, thông báo "Thanh toán không thành công” và quay lại bước thanh toán. Nếu thanh toán thành công, thông báo "Thuê phòng chiếu thành công", cập nhật trạng thái phòng chiếu và lưu thông tin giao dịch, đồng thời gửi thông tin chi tiết qua email cho khách hàng.\par
+
+\noindent
+\textbf{Kết quả:} Tạo tài khoản cho khách hàng thành công.

@@ -1,0 +1,41 @@
+\phantomsection
+\subsubsection{Lớp Phim}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp Phim}\mbox{}
+
+Các thuộc tính của lớp Phim được mô tả như ở \myreftb{tab:class30-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp Phim},
+    label = {tab:class30-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính       & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải                       \\
+    idPhim              & public        & String       & null              & 20          &     &     & Id của phim           \\
+    tuaPhim             & public        & String       & null              & 100        &     &     & Tựa đề của phim                 \\
+    thoiLuong           & public        & int      & 1                 &            & 1   &     & Thời lượng phim (phút)          \\
+    moTaPhim            & public        & String       & null              & 255        &     &     & Mô tả ngắn về nội dung phim     \\
+    ngayKhoiChieu       & public        & Date         & Date()              &            &     &     & Ngày khởi chiếu của bộ phim     \\
+  \end{longtblr}
+\end{adjustwidth}
+\phantomsection
+\paragraph{Mô tả phương thức của lớp Phim}\mbox{}
+
+Các phương thức của lớp Phim được mô tả như ở \myreftb{tab:class30-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp Phim},
+    label = {tab:class30-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức             & Kiểu truy cập          & Danh sách các tham số & Kiểu dữ liệu tham số & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                   \\
+     layDSPhim() &  public & \SetCell[c=4]{} Không có tham số &                      &                   &            &  List<Phim> &  Lấy danh sách tất cả các phim có trong hệ thống. \\
+  \end{longtblr}
+\end{adjustwidth}
+

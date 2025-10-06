@@ -1,0 +1,38 @@
+\phantomsection
+\subsubsection{Lớp Xa}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp Xa}\mbox{}
+
+Các thuộc tính của lớp Xa được mô tả như ở \myreftb{tab:class38-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp Xa},
+    label = {tab:class38-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải    \\
+    idXa      & public        & String       & null              & 20          &     &     & Id xã  \\
+    tenXa    & public        & String       & null              & 30         &     &     & Tên xã \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp Xa}\mbox{}
+
+Các phương thức của lớp Xa được mô tả như ở \myreftb{tab:class38-2}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp Xa},
+    label = {tab:class38-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1,c]X[2,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức    & Kiểu truy cập & Danh sách các tham số & Kiểu dữ liệu tham số & Giá trị mặc định & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                       \\
+    layDSXa()        & public        & \SetCell[c=4]{}Không có tham số            &                       &                   &            & List<Xa>                       & Trả về danh sách tất cả các xã/phường trong hệ thống, phục vụ cho việc hiển thị hoặc tra cứu thông tin. \\
+  \end{longtblr}
+\end{adjustwidth}

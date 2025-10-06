@@ -1,0 +1,56 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Hoàn vé trực tuyến"}
+
+Chức năng "Hoàn vé trực tuyến" là một trong các chức năng của actor "Khách hàng".
+Chức năng này đã được thể hiện ở  \myref{fig:2.1.3}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.2} 
+sau:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=1\linewidth]{Images/chap-4/SDHoanVeOnline.jpg}
+      \caption{Sơ đồ tuần tự "Hoàn vé trực tuyến"}
+      \label{fig:4.2}
+\end{figure}
+
+Người thiết kế: Ngô Thị Thu Thảo
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Hoàn vé trực tuyến" ở \myreftb{tab:2.2.5}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép khách hàng hoàn vé xem phim
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Đăng nhập vào hệ thống với tài khoản của khách hàng đã được đăng ký
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Khách hàng sau khi đăng nhập thì chọn chức năng hoàn vé.
+    \item Hệ thống gọi phương thức laySoLanHoanVe() để lấy thuộc tính số lần hoàn vé của tài khoản khách hàng (soLanHoanVe), sau đó trả về soLanHoanVe.\\
+        \textbf{[Rẽ nhánh]} \\
+        \added[id=nttt]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+    \item Nếu còn số lần được phép hoàn vé [soLanHoanVe > 0], hệ thống lấy danh sách vé có thể hoàn thông qua phương thức layDSVeCoTheHoan(idKH), phương thức này gọi phương thức con layDSHoaDon(idKH) để biết được các vé mà khách hàng đã mua. Hệ thống trả về DSHoaDon cho phương thức cha để phương thức cha trả về DSVeCoTheHoan.
+    \item Hệ thống hiển thị giao diện vé có thể hoàn.
+    \item Khách hàng chọn vé muốn hoàn (idVe), sau đó chọn nút hoàn vé.
+    \item Hệ thống gọi phương thức latDSLyDoHoanVe() để lấy danh sách lý do hoàn vé mà hệ thông cung cấp cho khách hàng. Sau khi hệ thống trả vể DSLyDoHoanVe, hiển thị lên giao diện lý do hoàn vé
+    \item \added[id=nttt]{Khách hàng chọn lý do hoàn vé (idLyDoHoanVe) để tiếp tục.}
+    \item Hệ thống hiện lên giao diện yêu cầu xác nhận hoàn vé.\\
+        \textbf{[Rẽ nhánh]}\\
+        \textbf{[Bắt đầu Rẽ nhánh 1.1]}
+    \item Nếu khách hàng chọn hủy hoàn vé [xacNhan==false].
+    \item Hệ thống quay về giao diện yêu cầu hoàn vé. \\
+        \textbf{[Kết thúc Rẽ nhánh 1.1]}\\
+        \textbf{[Bắt đầu Rẽ nhánh 1.2]}
+    \item Hệ thống tiến hành gọi phương thức thietLapLyDoHoanVe(LyDoHoanVe) để tạo lý do hoàn vé.
+\item Hệ thống lấy hoaDonDatVe bằng cách gọi phương thức layHoaDon(idKH). Lúc này, phương thức hoanTien(hoaDonDatVe) được gọi, sau đó trả về trangThaiHoanTien và hiển thị lên giao diện thông báo đã hoàn vé thành công.
+    \item Hệ thông quay về trang chủ.\\
+    \added[id=nttt]{\textbf{[Kết thúc Rẽ nhánh 1.2]}}
+    \added[id=nttt]{\textbf{[Kết thúc Rẽ nhánh 1]}} \\
+    \added[id=nttt]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+    \item Nếu đã hết số lần hoàn vé [soLanHoanVe == 0], hệ thống hiện lên thông báo và quay về trang chủ.\\ 
+    \textbf{[Kết thúc Rẽ nhánh 2]} \\\textbf{[Kết thúc]} 
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Hoàn vé thành công.

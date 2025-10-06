@@ -1,0 +1,28 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Cập nhật suất chiếu"}
+
+Chức năng "Cập nhật suất chiếu" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.9} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADCapNhatSuatChieu.jpg}
+    \caption{Sơ đồ hoạt động "Cập nhật suất chiếu"}
+    \label{fig:5.9}
+\end{figure}
+
+
+Người thiết kế: Tôn Minh Lộc
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Cập nhật suất chiếu" ở \myreftb{tab:2.2.14}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Quản trị viên đăng nhập vào hệ thống và chọn mục "Cập nhật suất chiếu" trong phần "Quản lý lịch chiếu". Hệ thống hiển thị giao diện cập nhật suất chiếu, yêu cầu quản trị viên chọn ngày có suất chiếu cần cập nhật. Khi quản trị viên chọn ngày, hệ thống sẽ trả về danh sách các suất chiếu có sẵn cho ngày đó tại các phòng chiếu thuộc rạp đã chọn. \par
+\indent Nếu không có suất chiếu nào cho ngày được chọn, hệ thống sẽ thông báo cho quản trị viên rằng không có suất chiếu tại rạp cho ngày đó và yêu cầu nhập lại ngày khác. Ngược lại, nếu có suất chiếu, hệ thống hiển thị danh sách các suất chiếu có thể cập nhật, bao gồm mã suất chiếu, mã phim, mã phòng chiếu, và giờ bắt đầu của các suất chiếu. \par
+\indent Quản trị viên chọn thông tin cần cập nhật và nhấn nút "Cập nhật". Nếu hệ thống cập nhật thành công, một thông báo sẽ được gửi đến quản trị viên xác nhận việc cập nhật suất chiếu thành công. Nếu có sự cố, chẳng hạn như trùng giờ hoặc phòng chiếu với suất chiếu khác, hệ thống sẽ thông báo lỗi và yêu cầu quản trị viên nhập lại thông tin. Sau khi hoàn tất, quản trị viên sẽ quay lại giao diện quản lý lịch chiếu. \par
+
+\noindent
+\textbf{Kết quả:} Suất chiếu mới được tạo thành công và lưu vào hệ thống với đầy đủ thông tin về phim, hình thức chiếu, phòng chiếu, thời gian bắt đầu và buổi chiếu. Quản trị viên có thể tiếp tục tạo thêm suất chiếu khác hoặc quay về trang quản lý.

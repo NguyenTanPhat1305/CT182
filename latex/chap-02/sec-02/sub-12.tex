@@ -1,0 +1,123 @@
+\phantomsection
+\subsubsection{Use case "Tạo lịch chiếu"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Tạo lịch chiếu},
+  label = {tab:2.2.12}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Tạo lịch chiếu phim tự động}\\\hline
+Tóm tắt              & Cho phép quản trị viên tạo lịch chiếu phim mới bằng cách nhập thông tin cơ bản vào biểu mẫu. Hệ thống sẽ tự động sắp xếp các suất chiếu dựa trên dữ liệu đã nhập.\\\hline
+Actor                & Quản trị viên\\\hline
+Phiên bản            & 1.7\\\hline
+Chịu trách nghiệm    & Tôn Minh Lộc\\\hline
+Ngày tạo             & 31/08/2024\\\hline
+Ngày cập nhật        & 23/11/2024\\\hline
+Điều kiện tiên quyết & Quản trị viên đã đăng nhập vào hệ thống.\\
+& Quản trị viên đã chọn phiên làm việc.\\
+& Các thông tin về phim, phòng chiếu đã có sẵn trong cơ sở dữ liệu.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Quản trị viên chọn chức năng "Tạo Lịch Chiếu" trên trang quản lý lịch chiếu.
+    \item Hệ thống hiển thị giao diện tạo lịch chiếu.
+    \item Quản trị viên chọn ngày cần sắp lịch chiếu và nhấn nút tiếp tục.
+    \item Hệ thống hiển thị các thông tin cần chọn hoặc nhập 1 phim cho quản trị viên:
+    \begin{itemize}[label=--, left=1.5em, itemsep=-2pt]
+      \item Chọn mã phim trong danh sách phim.
+      \item Chọn hình thức chiếu trong danh sách hình thức chiếu.
+      \item Nhập số lượng suất chiếu trong ngày (Dùng để sắp xếp giờ cho chiếu, không lưu vào cơ sở dữ liệu).
+      \item Nhập mức độ ưu tiên (Dùng để sắp xếp giờ cho chiếu, không lưu vào cơ sở dữ liệu).
+    \end{itemize}
+    \item Quản trị viên chọn và nhập các thông tin được hiển thị.
+    \item Hệ thống lưu các dữ liệu vừa nhập vào danh sách thông tin phim cần tạo lịch.
+    \item Quản trị viên nhấn nút "Tạo lịch chiếu".\\
+    \textbf{Nếu quản trị viên chọn tiếp tục thêm phim cần cho tạo lịch chiếu thì nhảy đến \textcolor{red}{A1}.}
+    \item Hệ thống tự động tính toán và kiểm tra các suất chiếu có thể tạo lịch.
+    \item Hệ thống hiển thị các suất chiếu có thể tạo.\\
+    \textbf{Nếu không có suất chiếu nào hợp lệ có thể tạo thì nhảy đến \textcolor{red}{E1}.}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt, start=10]
+    \item Quản trị viên chọn lưu lịch chiếu.\\
+    \textbf{Nếu quản trị viên chọn không lưu kết quả tạo lịch chiếu thì nhảy đến \textcolor{red}{A2}.}
+    \item Hệ thống lưu kết quả tạo lịch chiếu vào cơ sở dữ liệu.\\
+    \textbf{Nếu kết quả lưu không thành công thì nhảy đến \textcolor{red}{E2}.}
+    \item Quản trị viên không chọn chức năng.\\
+    \textbf{Nếu quản trị viên chọn in lịch chiếu thì nhảy đến \textcolor{red}{A3}.}\\
+    \textbf{Nếu quản trị viến chọn chỉnh sửa suất chiếu thì nhảy đến \textcolor{red}{A4}.}
+    \item Điều hướng quản trị viên quay lại trang quản lý lịch chiếu.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=1]
+    \item Quản trị viên chọn tiếp tục thêm phim cần cho tạo lịch chiếu.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{7}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 7 của kịch bản thường.
+            \item[] \hspace{-25px} Trở về bước 4 của kịch bản thường.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Quản trị viên chọn không lưu kết quả tạo lịch chiếu.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{12}
+            \item[] \hspace{-25px} Chuỗi A2 bắt đầu ở bước 12 của kịch bản thường.
+            \item Hệ thống chuyển hướng về trang quản lí lịch chiếu. 
+            \item[] \hspace{-25px} Use case kết thúc.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Quản trị viên chọn in lịch chiếu.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{14}
+            \item[] \hspace{-25px} Chuỗi A3 bắt đầu ở bước 14 của kịch bản thường.
+            \item Hệ thống chuyển hướng sang trang in lịch chiếu. 
+            \item[] \hspace{-25px} Use case kết thúc.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Quản trị viên chọn chỉnh sửa suất chiếu.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{14}
+            \item[] \hspace{-25px} Chuỗi A4 bắt đầu ở bước 14 của kịch bản thường.
+            \item Hệ thống chuyển hướng sang trang chỉnh sửa suất chiếu. 
+            \item[] \hspace{-25px} Use case kết thúc.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-2pt]
+    \item Không có suất chiếu nào hợp lệ có thể tạo\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{9}
+            \item[] \hspace{-25px} Chuỗi E1 bắt đầu ở bước 9 của kịch bản thường.
+            \item Hệ thống trả về thông báo không có suất chiếu nào hợp lệ có thể tạo.
+            \item Người dùng nhấn nút ok.
+            \item Hệ thống chuyển hướng về trang quản lí lịch chiếu.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Lỗi khi lưu lịch chiếu vào cơ sở dữ liệu.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{13}
+            \item[] \hspace{-25px} Chuỗi E2 bắt đầu ở bước 13 của kịch bản thường.
+            \item Hệ thống thông báo lỗi không thể lưu lịch chiếu cho quản trị viên.
+            \item Chuyển hướng về trang quản lí lịch chiếu.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kết quả              & Hoàn thành lập lịch chiếu tự động cho phim. \\\hline
+\end{longtblr}

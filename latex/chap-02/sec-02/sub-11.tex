@@ -1,0 +1,60 @@
+\phantomsection
+\subsubsection{\added[id=tml]{Use case "Thêm phim"}}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Thêm phim},
+  label = {tab:2.2.11}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Thêm phim}\\\hline
+Tóm tắt              & Cho phép quản trị viên thêm một phim mới vào hệ thống.\\\hline
+Actor                & Quản trị viên\\\hline
+Phiên bản            & 1.5\\\hline
+Chịu trách nghiệm    & Ngô Thị Thu Thảo\\\hline
+Ngày tạo             & 04/09/2024\\\hline
+Ngày cập nhật        & 28/11/2024\\\hline
+Điều kiện tiên quyết & Quản trị viên đã đăng nhập vào hệ thống.\\
+& Các thông tin về phim chưa có trong cơ sở dữ liệu. \\\hline
+Kịch bản thường      & 
+\begin{minipage}{\linewidth}
+  \vskip 4pt
+  \begin{enumerate}
+    \item Quản trị viên chọn chức năng thêm phim mới.
+    \item Hệ thống hiện lên giao diện nhập thông tin phim mới, bao gồm:
+      \begin{itemize}[label=--, left=1.5em, itemsep=0pt]
+        \item Tên phim.
+        \item Mô tả phim.
+        \item Thể loại.
+        \item Đạo diễn.
+        \item Năm phát hành,...
+      \end{itemize}
+    \item Quản trị viên điền đầy đủ thông tin về bộ phim cần thêm và nhấn nút thêm.
+    \item Hệ thống kiểm tra tính hợp lệ của các thông tin (ví dụ: đảm bảo tên phim chưa có trong cơ sở dữ liệu, thông tin không bị trống, ảnh bìa hợp lệ,...).\\
+    \textbf{Nếu thông tin nhập vào không hợp lệ thì chuyển đến chuỗi \textcolor{red}{A1}.}
+    \item Nếu thông tin hợp lệ, hệ thống sẽ lưu phim mới vào cơ sở dữ liệu và hiển thị thông báo thành công.
+  \end{enumerate}
+  \vskip 1pt
+\end{minipage}
+\\\hline
+Kịch bản thay thế    & 
+\begin{minipage}{\linewidth}
+  \vskip 4pt
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-5pt, start=1]
+    \item Thông tin nhập vào không hợp lệ.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{4}
+            \item[] 
+                  \hspace{-25px} Chuỗi A1 bắt đầu tại bước 4 của kịch bản chính.
+            \item Hệ thống sẽ hiển thị thông báo lỗi và yêu cầu quản trị viên sửa lại thông tin.
+            \item[]  \hspace{-25px} Trở về bước 3 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+  \vskip 1pt
+\end{minipage}
+\\\hline
+Kịch bản lỗi         & 
+
+\\\hline
+Kết quả              & Thông tin của bộ phim đã được thêm thành công vào hệ thống. \\\hline
+\end{longtblr}

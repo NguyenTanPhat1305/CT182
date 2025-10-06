@@ -1,0 +1,150 @@
+\phantomsection
+\subsubsection{Use case "Đặt vé trực tiếp cho khách hàng"}
+
+\begin{longtblr}[
+    caption = {Đặc tả use case Đặt vé trực tiếp cho khách hàng},
+    label = {tab:2.2.8}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+    \hline
+    \textbf{Tên use case} & \textbf{Đặt vé trực tiếp cho khách hàng}\\
+    \hline
+    Tóm tắt              & Use case này cho phép nhân viên đặt vé trực tiếp theo yêu cầu của khách hàng.\\
+    \hline
+    Actor                & Nhân viên tại quầy\\
+    \hline
+    Phiên bản            & 1.5\\
+    \hline
+    Chịu trách nhiệm     & Trần Hải Nhân\\
+    \hline
+    Ngày tạo             & 31/08/2024\\
+    \hline
+    Ngày cập nhật        & 26/11/2024\\
+    \hline
+    Điều kiện tiên quyết & Nhân viên tại quầy đã đăng nhập thành công vào hệ thống.
+    \\
+    \hline
+    Kịch bản thường      &
+    \begin{minipage}{\linewidth}
+    \begin{enumerate}[itemsep=-2pt]
+        \item Nhân viên truy cập vào mục Đặt vé trong mục Quản lý khách hàng.
+        \item Hệ thống hiển thị ra danh mục suất chiếu còn chỗ với đầy đủ thông tin về phim theo rạp và ngày giờ hiện tại.
+            \\\textbf{Nếu không có suất chiếu nào thì nhảy đến \textcolor{red}{E1}.}
+        \item Trên giao diện, nhân viên chọn phim và suất chiếu của phim theo yêu cầu của khách hàng.
+        \item Hệ thống hiển thị ra bản đồ chỗ ngồi tương ứng với phòng chiếu của suất chiếu.
+        \item Nhân viên chọn chỗ ngồi theo yêu cầu của khách hàng, sau đó bấm nút tiếp tục. 
+            \\\textbf{Nếu một trong các chỗ ngồi đã được giữ hoặc thanh toán thì nhảy đến \textcolor{red}{A1}.}
+        \item Hệ thống chuyển sang danh mục đồ ăn vặt và nước uống.
+        \item Nhân viên chọn đồ ăn vặt và nước uống theo yêu cầu của khách hàng, sau đó nhấn nút tiếp tục.
+            \\\textbf{Nếu khách hàng không muốn mua đồ ăn và nước uống thì nhảy đến \textcolor{red}{A2}.}
+        \end{enumerate}
+    \end{minipage}
+            \\
+    \hline
+    Kịch bản thường      &
+    \begin{minipage}{\linewidth}
+    \begin{enumerate}[itemsep=-2pt, start=8]
+        \item Sau khi nhấn nút tiếp tục, hệ thống tiến hành tìm và tự áp dụng chương trình khuyến mãi còn hiệu lực đối với ngày hiện tại, rồi chuyển sang giao diện kế tiếp.
+            \\\textbf{Nếu không có chương trình khuyến mãi thì nhảy đến \textcolor{red}{A3}.}
+        \item Ngay giao diện hiện tại, nhân viên nhập số điện thoại của khách hàng nếu khách hàng muốn tích lũy điểm hoặc áp dụng điểm thưởng, với điều kiện khách hàng đã có tài khoản. Trường hợp khách hàng muốn áp dụng điểm thưởng thì nhập điểm thưởng vào cho khách hàng, ngược lại bỏ qua trường này. Nhân viên nhấn nút tiếp tục để đi tới bước tiếp theo.
+            \\\textbf{Nếu khách hàng không muốn tích lũy điểm và sử dụng điểm thưởng thì nhảy đến \textcolor{red}{A4}.} 
+        \item Khi khách hàng đã thanh toán thành công, nhân viên bấm nút thanh toán trên giao diện thanh toán.
+            \\\textbf{Nếu khách hàng muốn huỷ thanh toán thì nhảy đến \textcolor{red}{A5}.}
+        \item Hệ thống thông báo giao dịch đã được thực hiện thành công.
+        \item Sau đó, nếu khách hàng đã chọn tích lũy điểm hoặc áp dụng điểm thưởng trước đó thì hệ thống tiến hành cập nhật điểm tương ứng vào tài khoản của khách hàng.
+            \\\textbf{ Nếu khách hàng không tích lũy điểm và áp dụng điểm thưởng trước thanh toán thì nhảy đến \textcolor{red}{A6}.}
+        \item Nhân viên nhấn vào nút in hóa đơn cho khách hàng.
+        \item Hệ thống thông báo đã in hóa đơn thành công, sau đó iều hướng về trang đặt vé cho khách hàng.
+    \end{enumerate}
+    \end{minipage}
+    \\\hline
+    Kịch bản thay thế    &
+    \begin{minipage}{\linewidth}
+        \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-5pt, start=1]
+            \item Một trong các chỗ ngồi đã được giữ hoặc thanh toán \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{5}
+                    \item[]
+                        \hspace{-25px} Chuỗi A1 bắt đầu ở bước 5 của kịch bản thường.
+                    \item Hệ thống xuất ra thông báo, chỗ ngồi đã được giữ hoặc thanh toán.
+                    \item[]
+                        \hspace{-25px} Trở về bước 6 của kịch bản thường.
+                \end{enumerate}
+            \vspace{0.5cm}
+            \item Khách hàng không mua đồ ăn vặt và nước uống \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{7}
+                    \item[]
+                        \hspace{-25px} Chuỗi A2 bắt đầu ở bước 7 của kịch bản thường.
+                    \item Nhân viên nhấn nút bỏ qua trên giao diện.
+                    \item[]
+                        \hspace{-25px} Trở về bước 8 của kịch bản thường.
+                \end{enumerate}
+            \vspace{0.5cm}
+            \item Không có chương trình khuyến mãi \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{8}
+                    \item[]
+                        \hspace{-25px} Chuỗi A3 bắt đầu ở bước 8 của kịch bản thường.
+                    \item[]
+                        \hspace{-25px} Trở về bước 9 của kịch bản thường.
+                \end{enumerate}
+            \vspace{0.5cm}
+            \item Khách hàng không muốn tích lũy điểm và áp dụng điểm thưởng \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{9}
+                    \item[]
+                        \hspace{-25px} Chuỗi A4 bắt đầu ở bước 9 của kịch bản thường.
+                    \item Nhân viên nhấn nút bỏ qua trên giao diện.
+                    \item[]
+                        \hspace{-25px} Trở về bước 10 của kịch bản thường.
+                \end{enumerate}
+            \vspace{0.5cm}
+            \item Khách hàng muốn hủy thanh toán \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{10}
+                    \item[]
+                        \hspace{-25px} Chuỗi A5 bắt đầu ở bước 10 của kịch bản thường.
+                    \item Nhân viên bấm vào nút hủy thanh toán trên giao diện.
+                    \item Hệ thống hiển thị thông báo đã hủy thanh toán thành công.
+                    \item[]
+                        \hspace{-25px} usecase kết thúc.
+                \end{enumerate}
+            \vspace{0.5cm}
+            \item Khách hàng không tích lũy điểm và áp dụng điểm thưởng trước thanh toán \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{12}
+                    \item[]
+                        \hspace{-25px} Chuỗi A6 bắt đầu ở bước 12 của kịch bản thường.
+                    \item[]
+                        \hspace{-25px} Trở về bước 13 của kịch bản thường.
+                \end{enumerate}
+        \end{enumerate}
+    \end{minipage}
+    \\
+    \hline
+    Kịch bản lỗi & 
+    \begin{minipage}{\linewidth}
+        \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-5pt, start=1]
+            \item Không có suất chiếu theo rạp vào ngày hiện tại \\
+                \vspace{-1.5em}
+                \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+                    \setcounter{enumii}{2}
+                    \item[]
+                        \hspace{-25px} Chuỗi E1 bắt đầu ở bước 2 của kịch bản thường.
+                    \item Hệ thống xuất ra thông báo, không có suất chiếu theo rạp vào ngày hiện tại, sau đó chuyển hướng về trang chủ.
+                    \item[]
+                        \hspace{-25px} Usecase kết thúc thất bại.
+                \end{enumerate}
+        \end{enumerate}
+    \end{minipage}
+    \\
+    \hline
+    Kết quả & Đặt vé trực tiếp cho khách hàng thành công. \\
+    \hline
+\end{longtblr}

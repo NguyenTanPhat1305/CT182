@@ -1,0 +1,53 @@
+\phantomsection
+\subsubsection{Lớp PhongChieu}
+\setcounter{paragraph}{0}
+
+\phantomsection
+\paragraph{Mô tả thuộc tính của lớp PhongChieu}\mbox{}
+
+Các thuộc tính của lớp PhongChieu được mô tả như ở \myreftb{tab:class31-1}
+
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả thuộc tính của lớp PhongChieu},
+    label = {tab:class31-1},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3.5,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên thuộc tính          & Kiểu truy cập & Kiểu dữ liệu & Giá trị mặc nhiên & Kích thước & Min & Max & Diễn giải                        \\
+    idPhongChieu            & public        & String       & null              & 20          &     &     & Id danh của phòng chiếu     \\
+    tenPhongChieu           & public        & String       & null              & 50         &     &     & Tên của phòng chiếu              \\
+    coTheSuDung             & public        & boolean      & false             &            &     &     & Trạng thái sử dụng của phòng chiếu \\
+    tongSoLuongPhong- Chieu   & public        & int      & 0                 &            & 0   &     & Tổng số lượng phòng chiếu        \\
+    soLuongGheHienTai       & public        & int      & 0                 &            & 0   &  soLuong- GheToi- Da   & Số lượng ghế hiện tại            \\
+    soLuongGheToiDa         & public        & int     & 0                 &            & 0   &     & Số lượng ghế tối đa              \\
+    giaThueTheoGio          & public        & float        & 0.0               &            & 0.0   &     & Giá thuê phòng theo giờ          \\
+  \end{longtblr}
+\end{adjustwidth}
+
+\phantomsection
+\paragraph{Mô tả phương thức của lớp PhongChieu}\mbox{}
+
+Các phương thức của lớp PhongChieu được mô tả như ở \myreftb{tab:class31-2}
+\newpage
+\begin{adjustwidth}{-2cm}{-1cm}
+  \begin{longtblr}[caption = {Mô tả phương thức của lớp PhongChieu},
+    label = {tab:class31-2},]{
+    width=1\linewidth, rowhead=1, hlines,vlines,
+    colspec={X[3,c]X[1,c]X[3,c]X[1,c]X[1,c]X[1.5,c]X[1.5,c]X[3,c]},
+    rows={1.5cm,m},
+    row{1}={font=\bfseries,c}}
+    Tên phương thức                              & Kiểu truy cập          & Danh sách các tham số                              & Kiểu dữ liệu tham số & Giá trị mặc nhiên & Kích thước & Kiểu trả về của phương thức & Diễn giải                                                                                   \\
+    \SetCell[r=5]{} layDSPhong- Chieu()             & \SetCell[r=5]{} public & \SetCell[c=4]{} Có 4 tham số                       &                      &                   &            & \SetCell[r=5]{} List<- Phong- Chieu>     & \SetCell[r=5]{} Lấy danh sách phòng chiếu theo id rạp, id phim, ngày chiếu và số lượng khách. \\
+                                               &                        & idRap                                 & String                  & null              & 20         &                             &                                                                                           \\
+                                               &                        & idPhim                                & String                  & null              & 20         &                             &                                                                                           \\
+                                               &                        & ngayChieu                             & Date                 & null              &            &                             &                                                                                           \\
+                                               &                        & soLuongKhach                          & int                  & null              & 20         &                             &                                                                                           \\
+    \SetCell[r=5]{} layIDPhong- Chieu()            & \SetCell[r=5]{} public & \SetCell[c=4]{} Có 4 tham số                       &                      &                   &            & \SetCell[r=5]{} String                & \SetCell[r=5]{} Lấy ID phòng chiếu theo id rạp, số lượng khách và thời gian bắt đầu/kết thúc. \\
+                                               &                        & idRap                                 & String                  & null              & 20         &                             &                                                                                           \\
+                                               &                        & soLuongKhach                          & int                  & null              & 20         &                             &                                                                                           \\
+                                               &                        & ngayGioBatDau                         & Date                 & null              &            &                             &                                                                                           \\
+                                               &                        & ngayGioKetThuc                        & Date                 & null              &            &                             &                                                                                           \\
+    
+  \end{longtblr}
+\end{adjustwidth}

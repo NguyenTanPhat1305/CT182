@@ -1,0 +1,71 @@
+\phantomsection
+\subsubsection{Use case "Tạo phiên làm việc"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Tạo phiên làm việc},
+  label = {tab:2.2.10}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Tạo phiên làm việc}\\\hline
+Tóm tắt              &Cho phép quản trị viên chọn ID rạp muốn thao tác.\\\hline
+Actor                & Quản trị viên\\\hline
+Phiên bản            & 1.2\\\hline
+Chịu trách nghiệm    & Ngô Thị Thu Thảo\\\hline
+Ngày tạo             & 11/10/2024\\\hline
+Ngày cập nhật        & 12/11/2024\\\hline
+Điều kiện tiên quyết & Quản trị viên đã đăng nhập vào hệ thống.\\
+&
+Các thông tin về rạp, suất chiếu đã có sẵn trong cơ sở dữ liệu.
+\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \vskip 4pt
+  \begin{enumerate}
+    \item Quản trị viên chọn chức năng tạo phiên làm việc.
+    \item Hệ thống hiện thị ra những ID rạp mà quản trị viên đó có quyền thao tác.
+    \item Quản trị viên chọn ngày cần sắp lịch chiếu và nhấn nút tiếp tục.
+    \item Quản trị viên chọn ID rạp.
+    \item Hệ thống sẽ kiểm tra ID rạp mà quản trị viên chọn có quản trị viên khác đang thao tác hay không.\\
+           \textbf{Nếu ID rạp đó đang có quản trị viên khác đang thao tác thì nhảy đến \textcolor{red}{E1}}
+    \item Hiển thị thông báo tạo phiên thành công.
+    \item Quản trị viên thao tác trên rạp:
+    \begin{itemize}[label=--, left=1.5em, itemsep=0pt]
+      \item Tạo và cập nhật lịch chiếu phim, suất chiếu,...
+      \item Tạo ca làm việc cho nhân viên.
+  \end{itemize}
+    \item Hệ thống lưu phiên làm việc của quản trị viên.\\
+      \textbf{Nếu có lỗi lưu phiên làm việc thì nhảy đến \textcolor{red}{E2.}}
+    \item Hiển thị thông báo lưu phiên thành công.
+  \end{enumerate}
+  \vskip 1pt
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\\\hline
+Kịch bản lỗi         &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{E\arabic*}} --}, align=left, itemsep=-5pt, start=1]
+  \item ID rạp được chọn đang có quản trị viên khác đang thao tác. \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{4}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 4 của kịch bản thường.
+            \item Hệ thông thông báo ID rạp được chọn đang có quản trị viên khác đang thao tác và không cho phép quản trị viên mới truy cập vào.
+            \item Hệ thống quay lại giao diện quản trị viên.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+  \vspace{0.5cm}
+  \item Lỗi lưu phiên làm việc vào cơ sở dữ liệu. \\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{7}
+            \item[] \hspace{-25px} Chuỗi E1 bắt đầu ở bước 7 của kịch bản thường.
+            \item Hiển thị thông báo lỗi và lưu vào log.
+            \item Hệ thống quay lại giao diện quản trị viên.
+            \item[] \hspace{-25px} Use case kết thúc thất bại.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kết quả              & Nhưng thông tin của ID rạp được chọn và phiên làm việc của quản trị viên được lưu thành công. \\\hline
+\end{longtblr}

@@ -1,0 +1,100 @@
+
+\documentclass[a4paper]{article} % Create new a report
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc} % To use unicode
+\usepackage{mathptmx} % Time New Roman
+\usepackage[right=2cm,left=3cm,top=2cm,bottom=2.5cm]{geometry}
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{indentfirst}
+\usepackage{float} % Set position of image.
+\usepackage{tikz} % Create border
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{array} % Required for Table Column Text Alignment with Custom Widths
+\usepackage{titlesec} % Set font style
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tocloft}
+\usepackage{xparse}
+\usepackage{forloop}
+\usepackage{enumitem}
+\usepackage{lipsum}
+\usepackage{textcase}
+\usepackage{tabularray}
+\usepackage{longtable}
+\usepackage{changepage}
+% \usepackage[draft]{changes}
+\usepackage[final]{changes}
+\usepackage[inkscape = inkscape -z -D, svgpath = fig/]{svg}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{reference/references.bib}
+
+\usetikzlibrary{calc}
+%Custom packages
+\usepackage{./config/heading}
+\usepackage{./config/fancy}
+\usepackage{./config/figure}
+
+
+\setlist{nolistsep}
+\renewcommand{\baselinestretch}{1.2}
+\setlength{\parskip}{6pt} % Spacing after
+\setlength{\parindent}{1cm}
+
+\newcommand{\setsection}[1]{\section*{\texorpdfstring{\MakeTextUppercase{#1}}{#1}}\addcontentsline{toc}{section}{\texorpdfstring{\MakeTextUppercase{#1}}{#1}}\markright{#1}}
+\newcommand{\setsubsection}[1]{\subsection*{\texorpdfstring{\MakeTextUppercase{#1}}{#1}}\addcontentsline{toc}{subsection}{\texorpdfstring{\MakeTextUppercase{#1}}{#1}}\markright{#1}}
+
+
+% Link to figure
+\usepackage[hidelinks]{hyperref}
+\newcommand{\myref}[1]{\textbf{\hyperref[#1]{Hình~\ref*{#1}}}}
+\newcommand{\myreftb}[1]{\textbf{\hyperref[#1]{Bảng~\ref*{#1}}}}
+
+\DefTblrTemplate{contfoot-text}{default}{Tiếp tục bên trang tiếp theo}
+\DefTblrTemplate{conthead-text}{default}{(Tiếp tục)}
+
+
+\definechangesauthor[name={Nguyễn Thanh Lộc}, color=blue]{nnl} %Nguyễn Nhựt Linh
+\definechangesauthor[name=loc, color=blue]{tml} % Tôn Minh Lộc
+\definechangesauthor[name={Dương Minh Đức}, color=blue]{tpa} % Thái Phú An
+\definechangesauthor[name={Trần Ngọc Bảo}, color=blue]{nttt} % Ngô Thị Thu Thảo
+\definechangesauthor[name={A Mách Sa Phi}, color=blue]{thn} % Trần Hải Nhân
+
+
+\usepackage{amsmath}
+\numberwithin{table}{section}  % Đánh số bảng theo từng section
+\numberwithin{figure}{section}  % Đánh số hình theo từng section
+% =========================== START DOCUMENT ==================================
+% \includeonly{chap-02/chap-02}
+\begin{document}
+
+\input{coverpage}
+\input{list}
+
+% \input{tuVietTat}
+\newpage
+% \input{bangPhanCong}
+\pagenumbering{arabic}
+\include{chap-01/chap-01}
+
+% \include{chap-02/chap-02}
+
+% \include{chap-03/chap-03}
+
+% \include{chap-04/chap-04}
+
+% \include{chap-05/chap-05}
+
+% \include{chap-06/chap-06}
+
+% \newpage
+% \hspace{-0.8cm}
+% \begin{minipage}{\textwidth}
+%     \phantomsection
+%     \setsection{TÀI LIỆU THAM KHẢO}
+%     \setcounter{section}{0}
+%     \printbibliography[heading=none]
+% \end{minipage}
+\end{document}

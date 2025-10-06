@@ -1,0 +1,43 @@
+\thispagestyle {empty}
+\contentsline {section}{DANH MỤC HÌNH}{i}{section*.3}%
+\contentsline {section}{DANH MỤC BẢNG}{ii}{section*.4}%
+\contentsline {section}{\MakeTextUppercase []{Chương 1: Tổng quan}}{1}{section*.5}%
+\contentsline {subsection}{\numberline {1.1}Giới thiệu đề tài}{1}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Định nghĩa}{1}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}Tính cấp thiết của đề tài }{1}{subsubsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Lợi ích của đề tài}{1}{subsubsection.1.1.3}%
+\contentsline {subsubsection}{\numberline {1.1.4}Người thụ hưởng từ đề tài}{2}{subsubsection.1.1.4}%
+\contentsline {subsection}{\numberline {1.2}Phân tích những hệ thống tương tự}{2}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Một số hệ thống trong nước}{2}{subsubsection.1.2.1}%
+\contentsline {paragraph}{\numberline {1.2.1.1} Hệ thống Vietnam Post Logistics (VPL)}{2}{paragraph.1.2.1.1}%
+\contentsline {paragraph}{\numberline {1.2.1.2} Hệ thống J\&T Express}{3}{paragraph.1.2.1.2}%
+\contentsline {paragraph}{\numberline {1.2.1.3} Hệ thống Smartlog}{3}{paragraph.1.2.1.3}%
+\contentsline {paragraph}{\numberline {1.2.1.4} Hệ thống MP Logistics Vietnam}{3}{paragraph.1.2.1.4}%
+\contentsline {paragraph}{\numberline {1.2.1.5} Hệ thống Palm Logistics Vietnam}{4}{paragraph.1.2.1.5}%
+\contentsline {subsubsection}{\numberline {1.2.2}Một số hệ thống ngoài nước}{4}{subsubsection.1.2.2}%
+\contentsline {paragraph}{\numberline {1.2.2.1} Hệ thống Flexport}{4}{paragraph.1.2.2.1}%
+\contentsline {paragraph}{\numberline {1.2.2.2} Hệ thống Freightos}{5}{paragraph.1.2.2.2}%
+\contentsline {paragraph}{\numberline {1.2.2.3} Hệ thống Magaya}{5}{paragraph.1.2.2.3}%
+\contentsline {paragraph}{\numberline {1.2.2.4} Hệ thống CargoWise}{5}{paragraph.1.2.2.4}%
+\contentsline {paragraph}{\numberline {1.2.2.5} Hệ thống Easyship}{6}{paragraph.1.2.2.5}%
+\contentsline {subsection}{\numberline {1.3}Minh họa biểu mẫu các hệ thống có sẵn}{7}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Một số hệ thống trong nước}{7}{subsubsection.1.3.1}%
+\contentsline {paragraph}{\numberline {1.3.1.1} Hệ thống Vietnam Post Logistics (VPL)}{7}{paragraph.1.3.1.1}%
+\contentsline {paragraph}{\numberline {1.3.1.2} Hệ thống J\&T Express}{8}{paragraph.1.3.1.2}%
+\contentsline {paragraph}{\numberline {1.3.1.3} Hệ thống Smartlog}{9}{paragraph.1.3.1.3}%
+\contentsline {paragraph}{\numberline {1.3.1.4} Hệ thống MP Logistics Vietnam}{11}{paragraph.1.3.1.4}%
+\contentsline {paragraph}{\numberline {1.3.1.5} Hệ thống Palm Logistics Vietnam}{12}{paragraph.1.3.1.5}%
+\contentsline {subsubsection}{\numberline {1.3.2}Một số hệ thống ngoài nước }{13}{subsubsection.1.3.2}%
+\contentsline {paragraph}{\numberline {1.3.2.1} Hệ thống Flexport}{13}{paragraph.1.3.2.1}%
+\contentsline {paragraph}{\numberline {1.3.2.2} Hệ thống Freightos}{15}{paragraph.1.3.2.2}%
+\contentsline {paragraph}{\numberline {1.3.2.3} Hệ thống Magaya}{16}{paragraph.1.3.2.3}%
+\contentsline {paragraph}{\numberline {1.3.2.4} Hệ thống Cargowise}{17}{paragraph.1.3.2.4}%
+\contentsline {paragraph}{\numberline {1.3.2.5} Hệ thống Easyship}{19}{paragraph.1.3.2.5}%
+\contentsline {subsection}{\numberline {1.4}Nhóm người dùng chính của hệ thống}{20}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Khách hàng (Customer)}{21}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Khách vãng lai (Walk-in / Occasional Customer)}{21}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}Nhân viên kho (Warehouse Staff)}{21}{subsubsection.1.4.3}%
+\contentsline {subsubsection}{\numberline {1.4.4}Nhân viên giao nhận (Delivery Staff / Driver / Shipper)}{22}{subsubsection.1.4.4}%
+\contentsline {subsubsection}{\numberline {1.4.5}Bộ phận điều phối (Dispatcher / Coordinator)}{22}{subsubsection.1.4.5}%
+\contentsline {subsubsection}{\numberline {1.4.6}Quản lý (Manager)}{23}{subsubsection.1.4.6}%
+\contentsline {subsubsection}{\numberline {1.4.7}Đối tác vận tải (Transport Partner / 3PL, 4PL)}{23}{subsubsection.1.4.7}%

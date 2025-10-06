@@ -1,0 +1,65 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Tạo suất chiếu thủ công"}
+
+Chức năng "Tạo suất chiếu thủ công" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.8} 
+sau:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=1\linewidth]{Images/chap-4/SDTaoSuatChieuThuCong.jpg}
+      \caption{Sơ đồ tuần tự "Tạo suất chiếu thủ công"}
+      \label{fig:4.8}
+\end{figure}
+
+Người thiết kế: Thái Phú An
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Tạo suất chiếu \deleted[id=tpa]{thủ công}" ở \myreftb{tab:2.2.13}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép quản trị viên thêm suất chiếu phim mới vào hệ thống.
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Quản trị viên đã đăng nhập vào hệ thống và tạo phiên làm việc.
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Sau khi đăng nhập, quản trị viên chọn chức năng "Thêm suất chiếu mới".
+    \item Hệ thống tiến hành gọi phương thức layIDRapTrongPhien(idQTV) để lấy ID rạp của quản trị viên (idRap).
+    \item Sau đó, hệ thống đồng thời gọi các phương thức: layDSPhim() để lấy danh sách phim (DSPhim); layDSHinhThucChieu() để lấy danh sách hình thức chiếu (2D, 3D,...), giá trị này được lưu vào biến DSHinhThucChieu, layDSPhongChieu(idRap) để lấy danh sách phòng chiếu của rạp (DSPhongChieu). \\
+        \added[id=thn]{\textbf{[Loop]}}
+    \item Giao diện hiển thị biểu mẫu thêm suất chiếu với các thông tin đã lấy được.
+    \item Quản trị viên chọn các thông tin cho suất chiếu mới như: chọn phim từ danh sách phim (idPhim), chọn hình thức chiếu (idHinhThucChieu), chọn phòng chiếu (idPhongChieu), nhập ngày giờ bắt đầu (ngayGioBatDau).
+    \item Quản trị viên nhấn nút thêm suất chiếu.
+    \item Hệ thống gọi phương thức layBuoi(ngayGioBatDau) để xác định buổi chiếu (buoi).
+    \item Hệ thống gọi phương thức themSuatChieu(idPhim, idHinhThucChieu, idPhongChieu, ngayGioBatDau, buoi).
+    \item Hệ thống trả về kết quả thêm suất chiếu. \\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+    \item Nếu kết quả thêm suất chiếu là thành công thì hiển thị thông báo "Thêm suất chiếu thành công". \\
+        \textbf{[Kết thúc Rẽ nhánh 1]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 2]}}
+    \item Nếu kết quả thêm suất chiếu là thất bại thì hiển thị thông báo “Thêm suất chiếu thất bại” và lưu lỗi vào log.\\
+        \textbf{[Kết thúc Rẽ nhánh 2]}\\
+        \textbf{[Tùy chọn]} \\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1]}}
+    \item Quản trị viên nhấn quay lại.
+    \item Quay lại giao diện trang quản lý, và \textbf{[Dừng Loop]}. \\
+        \added[id=thn]{\textbf{[Kết thúc Tùy chọn 1]}} \\
+        \textbf{[Kết thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} \\
+Thành công:
+\begin{itemize}[label={--}]
+    \item Suất chiếu mới được thêm vào hệ thống.
+    \item Hiển thị thông báo thêm suất chiếu thành công
+\end{itemize}
+Thất bại:
+\begin{itemize}[label={--}]
+    \item Hiển thị thông báo thêm suất chiếu thất bại.
+    \item Cho phép quản trị viên chỉnh sửa thông tin và thử lại
+\end{itemize}

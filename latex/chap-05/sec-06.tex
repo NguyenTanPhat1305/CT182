@@ -1,0 +1,29 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Tạo phiên làm việc"}
+
+Chức năng "Tạo phiên làm việc" là một trong các chức năng của actor "Quản trị viên".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.7}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.6} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADTaoPhienLamViec.jpg}
+    \caption{Sơ đồ hoạt động "Tạo phiên làm việc"}
+    \label{fig:5.6}
+\end{figure}
+
+
+Người thiết kế: Thái Phú An
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"Tạo phiên làm việc" ở \myreftb{tab:2.2.10}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Quản trị viên sau khi đăng nhập vào hệ thống sẽ chọn chức năng "Tạo phiên làm việc" tại giao diện trang quản trị viên. Hệ thống sẽ gọi phương thức lấy danh sách các rạp trong huyện từ CSDL và hiển thị lên giao diện cho quản trị viên lựa chọn. \par
+\indent Khi quản trị viên chọn một rạp cụ thể, hệ thống sẽ tiến hành tạo phiên làm việc mới thông qua phương thức taoPhien() với thông tin rạp và ID của quản trị viên. Nếu việc tạo phiên thất bại do rạp đang có quản trị viên khác thao tác, hệ thống sẽ hiển thị thông báo lỗi tương ứng và không cho phép truy cập vào rạp. \par
+\indent Trong trường hợp tạo phiên thành công, hệ thống hiển thị thông báo và cho phép quản trị viên thực hiện các thao tác quản lý như tạo lịch chiếu, cập nhật thông tin phim, tạo suất chiếu. Sau khi quản trị viên hoàn tất các thao tác, hệ thống sẽ tiến hành lưu thông tin phiên làm việc vào CSDL. \par
+\indent Nếu việc lưu phiên thất bại, hệ thống sẽ hiển thị thông báo lỗi và ghi log. Ngược lại nếu lưu phiên thành công, hệ thống hiển thị thông báo thành công. Sau đó hệ thống sẽ chuyển hướng về giao diện trang quản trị viên. \par
+
+\noindent
+\textbf{Kết quả:} Quản trị viên tạo được phiên làm việc mới và thực hiện các thao tác quản lý rạp chiếu phim. Thông tin phiên làm việc được lưu trữ vào CSDL. Trong trường hợp có lỗi, hệ thống hiển thị thông báo phù hợp và ghi nhận log.

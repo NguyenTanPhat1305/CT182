@@ -1,0 +1,68 @@
+\phantomsection
+\subsubsection{Use case "Tạo ca làm việc cho nhân viên tại quầy"}
+
+\begin{longtblr}[
+  caption = {Đặc tả use case Tạo ca làm việc cho nhân viên tại quầy},
+  label = {tab:2.2.16}
+]{|p{.3\linewidth}|p{.7\linewidth}|} 
+\hline
+\textbf{Tên use case} & \textbf{Tạo ca làm việc cho nhân viên tại quầy}\\\hline
+Tóm tắt              & Cho phép quản trị viên tạo ca làm việc cho nhân viên tại quầy bằng cách nhập các thông tin cơ bản. Hệ thống sẽ kiểm tra tính hợp lệ và lưu ca làm việc cho nhân viên.\\\hline
+Actor                & Quản trị viên\\\hline
+Phiên bản            & 1.4\\\hline
+Chịu trách nhiệm    & Tôn Minh Lộc\\\hline
+Ngày tạo             & 02/09/2024\\\hline
+Ngày chỉnh sửa       & 10/10/2024\\\hline
+Điều kiện tiên quyết & Quản trị viên đã đăng nhập thành công vào hệ thống.\\
+                       & Quản trị viên đã chọn phiên làm việc.\\
+                       & Thông tin về nhân viên và khung giờ làm việc của rạp đã có sẵn trong hệ thống.\\\hline
+Kịch bản thường      &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[itemsep=-2pt]
+    \item Nhân viên quản lý truy cập vào chức năng tạo ca làm việc trên giao diện quản lý.
+    \item Hệ thống hiển thị giao diện tạo ca làm việc cho nhân viên.
+    \item Quản trị viên chọn ngày cần sắp ca làm việc cho nhân viên và nhấn nút tiếp tục.
+    \item Hệ thống hiển thị các thông tin cần chọn hoặc nhập cho một ca làm việc của nhân viên:
+    \begin{itemize}[label=--, left=1.5em, itemsep=-2pt]
+      \item Chọn danh sách mã nhân viên.
+      \item Chọn giờ bắt đầu.
+      \item Chọn giờ kết thúc.
+      \item Nhập ghi chú.
+    \end{itemize}
+    \item Quản trị viên chọn các thông tin và nhấn nút "Xác nhận" để lưu ca làm việc.
+    \item Hệ thống kiểm tra tính hợp lệ:
+    \textbf{Nếu thông tin không hợp lệ thì nhảy đến \textcolor{red}{A1}.}
+    \item Hệ thống lưu kết quả tạo ca làm việc của nhân viên và gửi thông báo tạo ca làm việc cho nhân viên thành công.
+    \item Quản trị viên chọn không tiếp tục tạo ca làm việc khác.
+    \textbf{Nếu quản trị viên chọn tiếp tục tạo ca làm việc khác thì nhảy đến \textcolor{red}{A2}.}
+    \item Hệ thống điều hướng trở về trang quản lý ca làm việc cho nhân viên.
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản thay thế    &
+\begin{minipage}{\linewidth}
+  \begin{enumerate}[label={\textbf{\textcolor{red}{A\arabic*}} --}, align=left, itemsep=-2pt, start=1]
+    \item Thông tin không hợp lệ.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{6}
+            \item[] \hspace{-25px} Chuỗi A1 bắt đầu ở bước 6 của kịch bản thường.
+            \item Thông báo lỗi nhập liệu cụ thể cho quản trị viên.
+            \item[] \hspace{-25px} Trở về bước 5 của kịch bản thường.
+          \end{enumerate}
+    \vspace{0.5cm}
+    \item Quản trị viên chọn tiếp tục tạo ca làm việc cho nhân viên khác.\\
+          \vspace{-1.5em}
+          \begin{enumerate}[leftmargin=-5px, align=left, label=\arabic*.]
+            \setcounter{enumii}{8}
+            \item[] \hspace{-25px} Chuỗi A2 bắt đầu ở bước 8 của kịch bản thường.
+            \item Thông báo tiếp tục tạo lịch làm việc cho nhân viên khác
+            \item[] \hspace{-25px} Trở lại bước 4 của kịch bản thường.
+          \end{enumerate}
+  \end{enumerate}
+\end{minipage}
+\\\hline
+Kịch bản lỗi         &
+\\\hline
+Kết quả              & Lịch làm việc cho nhân viên tại quầy được tạo thành công. \\\hline
+\end{longtblr}

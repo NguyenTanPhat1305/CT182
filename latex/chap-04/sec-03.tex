@@ -1,0 +1,70 @@
+\phantomsection
+\subsection{Sơ đồ tuần tự "Thuê phòng chiếu"}
+
+
+Chức năng "Thuê phòng chiếu" là một trong các chức năng của actor "Khách hàng".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.3}.
+Sơ đồ tuần tự của chức năng này được thể hiện cụ thể ở \myref{fig:4.3} 
+sau:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=1\linewidth]{Images/chap-4/SDThuePhongChieu.jpg}
+      \caption{Sơ đồ tuần tự "Thuê phòng chiếu"}
+      \label{fig:4.3}
+\end{figure}
+
+Người thiết kế: Nguyễn Nhựt Linh
+
+Sơ đồ này đã được đặc tả cụ thể tại mô tả use case "Thuê phòng chiếu" ở \myreftb{tab:2.2.6}
+
+\noindent
+\textbf{Mô tả chức năng:} Cho phép khách hàng thực hiện chức năng thuê phòng chiếu.
+
+\noindent
+\textbf{Điều kiện tiên quyết:} Khách đã có tài khoản và đã đăng nhập vào hệ thống.
+
+\noindent
+\textbf{Trình tự thực hiện:}
+\begin{enumerate}
+    \item Khách hàng sau khi đăng nhập thì chọn chức năng thuê phòng chiếu.
+    \item Hệ thống đồng thời gọi phương thức layDSTinh() để lấy danh sách tỉnh và layDSLoaiDichVu() để lấy danh sách các loại dịch vụ có trên hệ thống.\\
+        \textbf{[Loop 1]}
+    \item Hiển thị biểu mẫu nhập liệu gồm các thông tin cơ bản sau: số lượng khách, loại dịch vụ, ngày giờ bắt đầu và ngày giờ kết thúc, ghi chú. Khi nhập, các giá trị này sẽ được lưu vào biến tương ứng như sau: soLuongKhach, idLoaiDichVu, ngayGioBatDau, ngayGioKetThuc, ghiChu\\
+        \added[id=thn]{\textbf{[Tùy chọn]}} \\
+        \added[id=thn]{\textbf{[Bắt đầu Tùy chọn 1]}}
+    \item Khách hàng không muốn tiếp tục và nhấn nút thoát. 
+    \item Trở về giao diện trang chủ hệ thống và kết thúc vòng lặp.\\
+        \textbf{[Kết thúc Tùy chọn 1]}
+    \item Khách hàng nhập các thông tin cơ bản vào biểu mẫu.
+    \item Khách hàng chọn tỉnh (idTinh).
+    \item Hệ thống gọi phương thức layDSHuyen(idTinh) thuộc tỉnh đã chọn và trả về danh sách các huyện thuộc tỉnh đó.
+    \item Khách hàng chọn huyện (idHuyen).
+    \item Hệ thống gọi phương thức layDSRap(idHuyen) thuộc huyện, tỉnh đã chọn và trả về danh sách các rạp.
+    \item Khách hàng chọn rạp, sau đó nhấn vào nút gửi.
+    \item Hệ thống gọi phương thức timPhongTrong(idRap, soLuongKhach, ngayGioBatDau, ngayGioKetThuc) để tìm phòng trống thỏa yêu cầu trong biểu mẫu. 
+    \item Đầu tiên, phương thức này tiến hành gọi phương thức con layDSPhongChieu(idRap, soLuongKhach) để lấy ra các phòng chiếu theo rạp đã chọn và phù hợp với số lượng khách (DSPhongChieu).
+    \item Sau đó, nó tiếp tục gọi phương thức layDSPhongChieuKhongCoSuatChieu(DSPhongChieu, ngayGioBatDau, ngayGioKetThuc) để lấy danh sách các phòng chiếu không có suất chiếu.
+    \item Kế đến, nó tiếp tục gọi phương thức con layDSPhongChieuChuaDuocThue(DSPhongChieu, ngayGioBatDau, ngayGioKetThuc) để lấy danh sách các phòng chiếu chưa được thuê.
+    \item Hệ thống sẽ tổng hợp kết quả dựa trên hai phương thức con bằng phép giao, từ kết quả này, hệ thống sẽ trả về phòng chiếu trống là phòng chiếu có số chỗ ngồi nhỏ nhất mà vẫn đảm bảo đủ số lượng cho khách.\\  
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1]}}
+    \item Nếu tìm được phòng [phongTrong != null], hệ thống hiển thị thông tin trong biểu mẫu cùng với giá tiền đặt cọc cần thanh toán. 
+    \item Khách hàng chọn thanh toán.\\
+        \added[id=thn]{\textbf{[Loop 2]}}
+    \item Hệ thống hiển thị giao diện trang thanh toán.
+    \item Khách hàng chọn ngân hàng và nhập số tài khoản. Sau đó, chọn xác nhận thanh toán.\\
+        \textbf{[Rẽ nhánh]}\\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1.1]}}
+    \item Nếu thanh toán thành công, hệ thống gọi phương thức taoHoaDonThuePhong() để tạo hóa đơn thuê phòng, sau đó thông báo đăng ký thành công và gửi thông báo chi tiết cho khách hàng qua email và \textbf{[Dừng Loop 2]}.\\
+        \textbf{[Kết thúc Rẽ nhánh 1.1]} \\
+        \added[id=thn]{\textbf{[Bắt đầu Rẽ nhánh 1.2]}}
+    \item Nếu thanh toán thất bại (do tài khoản không đủ số dư hoặc sai tài khoản), hệ thống thông báo thanh toán thất bại, quay lại vòng lặp 2. \\
+        \textbf{[Kết thúc Rẽ nhánh 1.2]} \textbf{[Kết thúc Rẽ nhánh 1]}\\
+        \textbf{[Dừng Loop 1]}
+    \item Nếu không tìm được phòng [phongTrong == null], hệ thống thông báo đăng ký không thành công và quay lại vòng lặp. \\
+        \textbf{[Kết thúc]}
+\end{enumerate}
+
+\noindent
+\textbf{Kết quả:} Lịch chiếu phim mới được tạo thành công, hiển thị trên hệ thống và có thể được người dùng xem khi tìm kiếm thông tin chi tiết về lịch chiếu.

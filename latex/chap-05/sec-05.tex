@@ -1,0 +1,37 @@
+\phantomsection
+\subsection{Sơ đồ hoạt động "Đặt vé trực tiếp cho khách hàng"}
+
+Chức năng "Đặt vé trực tiếp cho khách hàng" là một trong các chức năng của actor "Nhân viên tại quầy".
+Chức năng này đã được thể hiện ở \myref{fig:2.1.6}.
+Sơ đồ hoạt động của chức năng này được thể hiện cụ thể ở \myref{fig:5.5.1} và \myref{fig:5.5.2} sau:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADDatVeTrucTiepChoKhachHang-a.jpg}
+    \caption{Sơ đồ hoạt động "Đặt vé trực tiếp cho khách hàng"}
+    \label{fig:5.5.1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/chap-5/ADDatVeTrucTiepChoKhachHang-b.jpg}
+    \caption{Sơ đồ hoạt động "Đặt vé trực tiếp cho khách hàng (tiếp theo)"}
+    \label{fig:5.5.2}
+\end{figure}
+
+
+Người thiết kế: Trần Hải Nhân
+
+Sơ đồ này đã được đặc tả cục thể tại mô tả \replaced[id=tpa]{usecase}{Use case}
+"\replaced{Đặt vé trực tiếp cho khách hàng}{Tạo tài khoản cho khách hàng}" ở \myreftb{tab:2.2.8}
+
+\noindent
+\textbf{Mô tả:}\\
+\indent Nhân viên tại quầy đăng nhập vào hệ thống và chọn chức năng Đặt vé trong mục Quản lý khách hàng. Hệ thống tự động lấy ID rạp làm việc của nhân viên và hiển thị danh sách suất chiếu có sẵn tại rạp theo ngày giờ hiện tại. Nếu không có suất chiếu nào phù hợp, hệ thống sẽ thông báo rằng không có suất chiếu nào trong thời gian đó và tự động điều hướng về trang chủ. Nếu có suất chiếu, nhân viên sẽ tiếp tục chọn phim và suất chiếu theo yêu cầu của khách hàng.\par
+\indent Sau khi nhân viên chọn được suất chiếu, hệ thống lấy thông tin phòng chiếu và hiển thị bản đồ chỗ ngồi. Nhân viên sẽ bấm chọn các ghế khả dụng theo yêu cầu của khách hàng. Sau khi đã chọn xong ghế, nhân viên nhấn nút tiếp tục. Hệ thống sẽ tạo phiếu đặt vé với các vé tương ứng với ghế đã chọn. Nếu việc tạo phiếu đặt vé không thành công (do một trong các ghế đã được giữ hoặc thanh toán), hệ thống sẽ thông báo lỗi và nhân viên phải quay lại vòng lặp để chọn lại ghế. \par
+\indent Sau khi phiếu đặt vé được tạo thành công, hệ thống sẽ hiển thị danh sách đồ ăn vặt và nước uống có sẵn, bao gồm thông tin về kích thước và giá cả. Nếu khách hàng muốn mua đồ ăn vặt hoặc nước uống, nhân viên sẽ bấm chọn các món và số lượng tương ứng. Sau khi chọn xong, nhân viên bấm nút tiếp tục. Hệ thống sẽ thiết lập chi tiết đặt đồ ăn cho phiếu đặt vé. Nếu khách hàng không muốn mua đồ ăn vặt, nhân viên chỉ cần nhấn nút bỏ qua và chuyển sang bước tiếp theo. \par
+\indent Hệ thống kiểm tra chương trình khuyến mãi hiện có và sẽ tự động áp dụng nếu có. Sau đó, hệ thống hiển thị giao diện để nhân viên có thể nhập số điện thoại của khách hàng nếu khách hàng muốn tích lũy điểm thưởng. Nhân viên nhập số điện thoại của khách hàng và nhấn nút OK. Hệ thống tìm kiếm thông tin khách hàng và hiển thị số điện thoại cùng điểm thưởng của khách hàng. Nếu thông tin đúng, nhân viên xác nhận và hệ thống sẽ thiết lập ID khách hàng vào phiếu đặt vé. Nếu khách hàng muốn sử dụng điểm thưởng, nhân viên sẽ nhập số điểm thưởng khách hàng muốn áp dụng và bấm nút tiếp tục. Hệ thống sẽ tính toán và áp dụng điểm thưởng vào phiếu đặt vé. Sau đó, hệ thống cũng sẽ tính điểm tích lũy cho khách hàng. \par
+\indent Sau khi tất cả các bước trước được thực hiện và tổng tiền của phiếu đặt vé đã được tính toán, nhân viên sẽ bấm nút thanh toán nếu khách hàng đồng ý. Hệ thống tiến hành tạo hóa đơn và thông báo thanh toán thành công. Nhân viên sau đó có thể bấm nút in hóa đơn và hệ thống sẽ in hóa đơn thành công. Nếu khách hàng muốn hủy thanh toán, nhân viên sẽ bấm nút hủy thanh toán. Hệ thống sẽ gọi các phương thức cần thiết để hủy phiếu đặt vé, đồng thời trả ghế cho người khác. Sau khi hoàn thành, hệ thống sẽ thông báo rằng việc hủy thanh toán đã thành công và điều hướng về trang đặt vé cho khách hàng. \par
+
+\noindent
+\textbf{Kết quả:} Tạo tài khoản cho khách hàng thành công.
